@@ -25,6 +25,24 @@ Then: log in with any name and number → **डेमो सभा खोले�
 
 Add real services by copying `.env.example` to `.env.local`. Full setup, deploy steps, schedule and demo script: **[docs/BUILD_PLAN.md](docs/BUILD_PLAN.md)**. The full idea, threat model and pitch: **[docs/PLAN.md](docs/PLAN.md)**.
 
+## Tech stack and APIs
+
+| Layer | What we use |
+| --- | --- |
+| App | Next.js 16 (App Router, Cache Components), React 19, TypeScript, Tailwind CSS 4 |
+| On the phone | IndexedDB (`idb`) so a meeting survives no signal; MediaRecorder for audio; the browser's own speech voice as a fallback; `qrcode` for the seal QR; Noto Sans and Hind fonts for 11 scripts |
+| Speech and language | **Sarvam AI**: speech-to-text (`saaras:v4`), translate, text-to-speech (`bulbul:v3`) |
+| Understanding | **Google Gemini** (`gemini-3.5-flash-lite`, backup `gemini-3.1-flash-lite`) in JSON mode: speaker cards, yes/no answers, minutes. A rule-based parser takes over if Gemini fails |
+| Attendance check | **Twilio** WhatsApp API ("Were you there?"), with reply links for each listed voter |
+| Storage | **Supabase** (Postgres via `supabase-js`) for seals and replies; in-memory store when no key is set |
+| Seal | SHA-256 over the minutes (`src/lib/seal.ts`) |
+| Hosting | Docker (`docker compose up`) and Vercel |
+| Tests | `node:test` (unit and API) and Playwright with system Chrome (browser tests with a fake microphone) |
+
+Every external service is optional: with no key the app uses a scripted stand-in (demo mode). Keys are read only on the server, never sent to the browser.
+
+The app's own API routes (`src/app/api/*`): `status`, `stt`, `card`, `vote`, `minutes`, `seal`, `tts`, `summary`, `sync`, and `attendance` (send, reply, status, webhook).
+
 ## Tests
 
 ```bash

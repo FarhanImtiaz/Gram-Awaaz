@@ -113,8 +113,8 @@ export default function ReadbackPage() {
 
       <span className="mb-4.5 text-[22px] font-semibold">{t(lang, "agree")}</span>
       <div className="flex gap-[18px]">
-        <button className="aspect-square w-[min(10rem,calc(50vw-1.5rem))] rounded-full bg-yes text-[40px] font-bold text-white active:scale-95" onClick={() => setResult("approved", null)}>{t(lang, "yes")}</button>
-        <button className="aspect-square w-[min(10rem,calc(50vw-1.5rem))] rounded-full border-[5px] border-no bg-white text-[40px] font-bold text-no active:scale-95" onClick={() => setResult("rejected", null)}>{t(lang, "no")}</button>
+        <button className="h-40 w-40 rounded-full bg-yes text-[40px] font-bold text-white active:scale-95" onClick={() => setResult("approved", null)}>{t(lang, "yes")}</button>
+        <button className="h-40 w-40 rounded-full border-[5px] border-no bg-white text-[40px] font-bold text-no active:scale-95" onClick={() => setResult("rejected", null)}>{t(lang, "no")}</button>
       </div>
       <div className="mt-4.5 flex items-center gap-2 text-muted">
         <Mic size={22} />

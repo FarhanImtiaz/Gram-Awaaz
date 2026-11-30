@@ -20,6 +20,8 @@ In one Himachal village, 68 people came to the Gram Sabha. The register said 183
 
 This demo runs in demo mode (no API keys): speech is scripted. With keys, Sarvam does the listening and Gemini writes the cards. A simulated Hindi, Marathi and Tamil test meeting, with synthetic voices, passes 22 of 23 checks against the live pipeline.
 
+Built with Next.js 16, React 19, TypeScript, Tailwind, Sarvam AI (speech-to-text, translate, text-to-speech), Google Gemini, Twilio WhatsApp, Supabase and Docker.
+
 Code: https://github.com/FarhanImtiaz/Gram-Awaaz
 Live demo: https://gram-awaaz.vercel.app
 Built for Scaler x Wispr Flow, India Runs on Voice, Round 2.

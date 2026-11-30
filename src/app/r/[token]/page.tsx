@@ -72,8 +72,8 @@ export default function ReplyPage() {
       ) : (
         <>
           <div className="flex gap-[18px]">
-            <button className="aspect-square w-[min(10rem,calc(50vw-1.5rem))] rounded-full bg-yes text-[40px] font-bold" onClick={() => { const f = new FormData(); f.append("answer", "yes"); send(f); }}>{t(lang, "yes")}</button>
-            <button className="aspect-square w-[min(10rem,calc(50vw-1.5rem))] rounded-full bg-no text-[40px] font-bold" onClick={() => { const f = new FormData(); f.append("answer", "no"); send(f); }}>{t(lang, "no")}</button>
+            <button className="h-40 w-40 rounded-full bg-yes text-[40px] font-bold" onClick={() => { const f = new FormData(); f.append("answer", "yes"); send(f); }}>{t(lang, "yes")}</button>
+            <button className="h-40 w-40 rounded-full bg-no text-[40px] font-bold" onClick={() => { const f = new FormData(); f.append("answer", "no"); send(f); }}>{t(lang, "no")}</button>
           </div>
           <button className="mt-5 flex items-center gap-2 text-lg text-[#C9CDD3]" onClick={byVoice} disabled={listening}>
             <Mic size={22} color="#C9CDD3" /> {listening ? t(lang, "listening") + "…" : t(lang, "answerByVoice")}
