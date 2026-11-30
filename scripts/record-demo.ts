@@ -1,0 +1,232 @@
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { join } from "node:path";
+import { chromium, type Locator } from "playwright-core";
+import { startServer } from "../tests/helpers/server";
+
+// Records the demo video: the real app (demo mode, fake microphone) on a 1080p
+// stage with the secretary's phone and a villager's phone side by side.
+//
+//   npm run build
+//   DEMO_AUDIO_DIR=/path/to/narration npm run record-demo
+//
+// DEMO_AUDIO_DIR holds narration.json (nine lines) and s1.wav .. s9.wav, one per
+// scene (see docs/submission/demo-script.md). Output: docs/submission/demo-video/.
+
+const AUDIO = process.env.DEMO_AUDIO_DIR ?? "";
+if (!AUDIO) throw new Error("set DEMO_AUDIO_DIR to the folder with narration.json and s1.wav..s9.wav");
+const OUT = join(__dirname, "..", "docs", "submission", "demo-video");
+mkdirSync(OUT, { recursive: true });
+
+const lines: string[] = JSON.parse(readFileSync(join(AUDIO, "narration.json"), "utf8"));
+const seconds = (i: number) =>
+  Number(execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", join(AUDIO, `s${i + 1}.wav`)]).toString());
+
+const STAGE = `<!doctype html><meta charset="utf-8"><title>stage</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;width:1920px;height:1080px;background:#0e1116;color:#fff;font-family:Hind,"Noto Sans",system-ui,sans-serif;overflow:hidden;position:relative}
+  #tag{position:absolute;left:70px;top:60px;font-size:26px;letter-spacing:.14em;color:#8fb0ff;font-weight:700}
+  #head{position:absolute;left:70px;top:110px;width:640px;font-size:60px;line-height:1.12;font-weight:800}
+  #speech{position:absolute;left:70px;top:470px;width:640px;display:none;background:#1b2330;border-left:8px solid #ffe58a;border-radius:18px;padding:22px 26px}
+  #speech small{display:block;color:#ffe58a;font-size:22px;font-weight:700;margin-bottom:8px}
+  #speech div{font-size:34px;line-height:1.3}
+  .phone{position:absolute;top:40px;width:410px;height:864px;border:10px solid #2a313d;border-radius:46px;overflow:hidden;background:#faf7f0}
+  .phone iframe{width:390px;height:844px;border:0;display:block}
+  .plabel{position:absolute;top:8px;font-size:22px;color:#9aa4b2;width:410px;text-align:center}
+  #op{left:790px} #vl{left:1300px;display:none}
+  #sub{position:absolute;left:0;right:0;bottom:0;height:150px;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:0 90px;text-align:center;font-size:34px;line-height:1.3}
+  #tapdot{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;border:5px solid #ffe58a;background:rgba(255,229,138,.28);opacity:0;pointer-events:none;z-index:9}
+  #end{position:absolute;inset:0;background:#0e1116;display:none;flex-direction:column;align-items:center;justify-content:center;gap:26px;z-index:20}
+  #end b{font-size:110px} #end span{font-size:44px;color:#cfd8e6}
+</style>
+<div id="tag"></div><div id="head"></div>
+<div id="speech"><small></small><div></div></div>
+<div class="plabel" style="left:790px;top:8px;display:none" id="l1"></div>
+<div class="phone" id="op"><iframe id="opf" src="/" allow="microphone; geolocation"></iframe></div>
+<div class="phone" id="vl"><iframe id="vlf" src="about:blank" allow="microphone"></iframe></div>
+<div id="sub"></div><div id="tapdot"></div>
+<div id="end"><b>Gram Awaaz</b><span>gram-awaaz.vercel.app</span><span>github.com/FarhanImtiaz/Gram-Awaaz</span><span>Voice-first, sealed, multilingual Gram Sabha minutes</span></div>
+<script>
+  const $=(s)=>document.querySelector(s);
+  window.setScene=(tag,head,sub)=>{$('#tag').textContent=tag;$('#head').textContent=head;$('#sub').textContent=sub};
+  window.speech=(label,text)=>{const s=$('#speech');s.style.display='block';s.querySelector('small').textContent=label;s.querySelector('div').textContent=text};
+  window.clearSpeech=()=>{$('#speech').style.display='none'};
+  window.tapAt=(x,y)=>{const d=$('#tapdot');d.style.left=x+'px';d.style.top=y+'px';d.animate([{opacity:1,transform:'scale(1.5)'},{opacity:0,transform:'scale(.6)'}],{duration:650});};
+  window.showVillager=(on,src)=>{const v=$('#vl');v.style.display=on?'block':'none';if(src)$('#vlf').src=src};
+  window.endCard=()=>{$('#end').style.display='flex'};
+</script>`;
+
+const STAGE_URL = "**/__stage";
+const PNG_AUDIO = Buffer.alloc(3000);
+
+async function main() {
+  const srv = await startServer(3220);
+  const browser = await chromium.launch({
+    executablePath: process.env.CHROME_PATH ?? "/usr/bin/google-chrome",
+    headless: !process.env.SHOW,
+    args: ["--use-fake-device-for-media-stream", "--use-fake-ui-for-media-stream", "--no-sandbox", "--autoplay-policy=no-user-gesture-required"],
+  });
+  const recDir = join(OUT, "raw");
+  mkdirSync(recDir, { recursive: true });
+  const ctx = await browser.newContext({
+    viewport: { width: 1920, height: 1080 },
+    permissions: ["microphone", "geolocation"],
+    geolocation: { latitude: 19.07, longitude: 72.87 },
+    baseURL: srv.url,
+    recordVideo: { dir: recDir, size: { width: 1920, height: 1080 } },
+  });
+  const recStart = Date.now();
+  const page = await ctx.newPage();
+  await page.route(STAGE_URL, (r) => r.fulfill({ contentType: "text/html; charset=utf-8", body: STAGE }));
+  await page.goto("/login");
+  await page.evaluate(() =>
+    localStorage.setItem("gram-awaaz-settings", JSON.stringify({ uiLang: "en-IN", operator: { name: "Priya Sharma", phone: "+919876543210", role: "Secretary", panchayat: "Ramgaon" } })),
+  );
+  await page.goto("/__stage");
+  const op = page.frameLocator("#opf");
+  const vl = page.frameLocator("#vlf");
+  await op.getByRole("button", { name: /Open demo meeting/ }).waitFor();
+  await page.waitForTimeout(600);
+  const trim = (Date.now() - recStart) / 1000;
+
+  // Whatever the phone says aloud is shown on the stage (taken from the app's own speech requests).
+  const langNames: Record<string, string> = { "hi-IN": "Hindi", "mr-IN": "Marathi", "te-IN": "Telugu", "en-IN": "English", "ta-IN": "Tamil", "bn-IN": "Bengali" };
+  page.on("request", (r) => {
+    if (!r.url().endsWith("/api/tts")) return;
+    try {
+      const b = JSON.parse(r.postData() ?? "{}") as { text: string; language: string };
+      void page.evaluate(([l, t]) => (window as unknown as { speech: (a: string, b: string) => void }).speech(l, t), [`The phone says, in ${langNames[b.language] ?? b.language}:`, b.text] as const);
+    } catch { /* ignore */ }
+  });
+
+  const call = <T extends unknown[]>(fn: string, ...args: T) => page.evaluate(([f, a]) => (window as unknown as Record<string, (...x: unknown[]) => void>)[f](...(a as unknown[])), [fn, args] as const);
+  const tap = async (loc: Locator, pause = 700) => {
+    await loc.scrollIntoViewIfNeeded();
+    const box = await loc.boundingBox();
+    if (box) await call("tapAt", box.x + box.width / 2, box.y + box.height / 2);
+    await page.waitForTimeout(350);
+    await loc.click();
+    await page.waitForTimeout(pause);
+  };
+  const starts: number[] = [];
+  const total = lines.length;
+  async function scene(i: number, tag: string, head: string, fn: () => Promise<void>) {
+    starts.push((Date.now() - recStart) / 1000 - trim);
+    await call("clearSpeech");
+    await call("setScene", `${i + 1} / ${total} · ${tag}`, head, lines[i]);
+    const t = Date.now();
+    await fn();
+    const remain = seconds(i) * 1000 + 900 - (Date.now() - t);
+    if (remain > 0) await page.waitForTimeout(remain);
+  }
+
+  // 1. The problem
+  await scene(0, "THE PROBLEM", "68 people came. The register said 183.", async () => { await page.waitForTimeout(500); });
+
+  // 2. Open the demo meeting
+  await scene(1, "ONE PHONE", "One phone. One speaker at a time.", async () => {
+    await tap(op.getByRole("button", { name: /Open demo meeting/ }), 1200);
+  });
+
+  // 3. Record speakers, voice commands
+  await scene(2, "RECORD", "Name, ward, language: written down for you", async () => {
+    await tap(op.getByRole("button", { name: /Resume|Start meeting/ }), 2200);
+    await tap(op.getByRole("button", { name: /Next speaker/ }), 3000); // Sunita (Marathi)
+    await tap(op.getByRole("button", { name: /Next speaker/ }), 3000); // Murugan (Tamil)
+    await tap(op.getByRole("button", { name: /^Repeat/ }), 2500); // "Dobara bolein": many voices
+  });
+
+  // 4. Switch the meeting language
+  await scene(3, "ANY LANGUAGE", "The village decides the language. Not us.", async () => {
+    const select = op.locator("select").first();
+    await tap(select, 500);
+    await select.selectOption("te-IN");
+    await page.waitForTimeout(1800);
+    await tap(op.getByRole("button", { name: /^మళ్ళీ/ }), 2500); // "Repeat": the phone asks in Telugu
+    await tap(select, 300);
+    await select.selectOption("en-IN");
+    await page.waitForTimeout(1200);
+  });
+  // use up one scripted proposal so the read-back below has exactly the two real decisions
+  await page.request.post("/api/stt", { multipart: { file: { name: "x.webm", mimeType: "audio/webm", buffer: PNG_AUDIO }, language: "unknown" } });
+
+  // 5. Read-back and spoken vote
+  await scene(4, "READ BACK", "Every decision is read back and voted aloud", async () => {
+    await tap(op.getByRole("button", { name: /^Decisions/ }), 2500);
+    await op.getByText(/Decision 1 \/ 2/).waitFor({ timeout: 20000 });
+    await tap(op.getByRole("button", { name: /Read aloud/ }), 500);
+    await op.getByText(/“haan, haan, sahi hai”/).waitFor({ timeout: 40000 }); // heard by the phone
+    await page.waitForTimeout(2500);
+    await op.getByText(/Decision 2 \/ 2/).waitFor({ timeout: 10000 });
+    await tap(op.getByRole("button", { name: /^No$/ }), 1500); // or just tap
+  });
+
+  // 6. Lock and seal
+  await scene(5, "LOCK & SEAL", "SHA-256 seal on the minutes", async () => {
+    await tap(op.getByRole("button", { name: /Lock meeting/ }), 1500);
+    await tap(op.locator("button.btn-main:visible"), 3000);
+    await op.getByText(/GA-[A-Z0-9]+/).first().waitFor({ timeout: 15000 });
+  });
+
+  // 7. "Were you there?" and a villager's No
+  await scene(6, "WERE YOU THERE?", "Everyone on the list is asked. In their language.", async () => {
+    await tap(op.getByRole("button", { name: /Were you there\?/ }), 1200);
+    const sent = await op.getByText(/Test link: \S+\/r\/[0-9a-f]{16}/).first().innerText();
+    const link = (sent.match(/https?:\/\/\S+\/r\/[0-9a-f]{16}/) ?? [""])[0];
+    await call("showVillager", true, link);
+    await vl.getByText(/Sunita Patil/).waitFor({ timeout: 15000 });
+    await page.waitForTimeout(1500);
+    await tap(vl.locator("button.bg-no"), 1500);
+    await op.getByText(/Needs checking/).first().scrollIntoViewIfNeeded();
+    await page.waitForTimeout(6500); // the secretary's phone checks for replies every 5 seconds
+  });
+
+  // 8. Verify and tamper
+  await scene(7, "VERIFY", "One changed word turns the seal red", async () => {
+    await tap(op.getByRole("link", { name: /Check a seal/ }), 1500);
+    await op.getByText(/Same/).first().waitFor({ timeout: 15000 });
+    await page.waitForTimeout(1200);
+    const area = op.locator("#copy");
+    const original = await area.inputValue();
+    await tap(area, 400);
+    await area.fill(original.replace(/Ramgaon/, "Rampur"));
+    await op.getByText(/Changed/).first().waitFor({ timeout: 10000 });
+    await page.waitForTimeout(2500);
+  });
+
+  // 9. Close
+  await scene(8, "TRY IT", "Gram Awaaz", async () => {
+    await page.waitForTimeout(1500);
+    await call("endCard");
+  });
+  await page.waitForTimeout(600);
+
+  const videoPath = await page.video()!.path();
+  await ctx.close();
+  await browser.close();
+  srv.stop();
+
+  // Assemble: trim the lead-in, lay each narration clip at its scene start, encode to MP4.
+  const inputs: string[] = ["-ss", trim.toFixed(2), "-i", videoPath];
+  let filter = "";
+  const mix: string[] = [];
+  for (let i = 0; i < total; i++) {
+    inputs.push("-i", join(AUDIO, `s${i + 1}.wav`));
+    const ms = Math.max(0, Math.round((starts[i] + 0.3) * 1000));
+    filter += `[${i + 1}:a]adelay=${ms}|${ms}[a${i}];`;
+    mix.push(`[a${i}]`);
+  }
+  filter += `${mix.join("")}amix=inputs=${total}:normalize=0[aout]`;
+  const mp4 = join(OUT, "gram-awaaz-demo.mp4");
+  execFileSync("ffmpeg", ["-y", ...inputs, "-filter_complex", filter, "-map", "0:v", "-map", "[aout]", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", "-r", "30", "-c:a", "aac", "-b:a", "160k", "-shortest", mp4], { stdio: "ignore" });
+  const dur = Number(execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", mp4]).toString());
+  writeFileSync(join(OUT, "scene-starts.json"), JSON.stringify({ trim, starts, durationSeconds: dur }, null, 2));
+  console.log(`wrote ${mp4} (${dur.toFixed(1)} s)`);
+}
+
+main().catch((e) => {
+  console.error(e);
+  process.exit(1);
+});
+

@@ -10,7 +10,8 @@
     "test": "tsx --test tests/core.test.ts",
     "test:api": "tsx --test tests/api.test.ts",
     "test:e2e": "tsx --test tests/e2e.test.ts",
-    "test:all": "npm test && npm run test:api && npm run test:e2e"
+    "test:all": "npm test && npm run test:api && npm run test:e2e",
+    "record-demo": "tsx scripts/record-demo.ts"
   },
   "dependencies": {
     "@fontsource/hind": "^5.3.0",
