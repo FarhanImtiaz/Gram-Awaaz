@@ -34,37 +34,46 @@ const seconds = (i: number) =>
 const STAGE = `<!doctype html><meta charset="utf-8"><title>stage</title>
 <style>
   *{box-sizing:border-box}
-  body{margin:0;width:1920px;height:1080px;background:#0e1116;color:#fff;font-family:Hind,"Noto Sans",system-ui,sans-serif;overflow:hidden;position:relative}
-  #tag{position:absolute;left:70px;top:60px;font-size:26px;letter-spacing:.14em;color:#8fb0ff;font-weight:700}
-  #head{position:absolute;left:70px;top:110px;width:640px;font-size:60px;line-height:1.12;font-weight:800}
-  #speech{position:absolute;left:70px;top:470px;width:640px;display:none;background:#1b2330;border-left:8px solid #ffe58a;border-radius:18px;padding:22px 26px}
-  #speech small{display:block;color:#ffe58a;font-size:22px;font-weight:700;margin-bottom:8px}
-  #speech div{font-size:34px;line-height:1.3}
-  .phone{position:absolute;top:40px;width:410px;height:864px;border:10px solid #2a313d;border-radius:46px;overflow:hidden;background:#faf7f0}
+  body{margin:0;width:1920px;height:1080px;background:#0b0f16;color:#fff;font-family:Hind,"Noto Sans",system-ui,sans-serif;overflow:hidden;position:relative}
+  body:before{content:"";position:absolute;inset:0;background:radial-gradient(900px 700px at 1250px 540px,#16223a,transparent)}
+  #tag{position:absolute;left:90px;top:70px;font-size:28px;letter-spacing:.16em;color:#7ea2ff;font-weight:700}
+  #head{position:absolute;left:90px;top:120px;width:760px;font-size:68px;line-height:1.1;font-weight:800}
+  #sub{position:absolute;left:90px;top:400px;width:740px;font-size:40px;line-height:1.35;color:#e8edf6}
+  #speech{position:absolute;left:90px;bottom:70px;width:740px;display:none;background:#1b2330;border-left:8px solid #ffe58a;border-radius:18px;padding:20px 26px}
+  #speech small{display:block;color:#ffe58a;font-size:22px;font-weight:700;margin-bottom:6px}
+  #speech div{font-size:32px;line-height:1.3}
+  .phone{position:absolute;top:50px;width:410px;height:864px;border:10px solid #2a313d;border-radius:46px;overflow:hidden;background:#faf7f0;transform:scale(1.15);transform-origin:top left;box-shadow:0 30px 80px rgba(0,0,0,.55)}
   .phone iframe{width:390px;height:844px;border:0;display:block}
-  .plabel{position:absolute;top:8px;font-size:22px;color:#9aa4b2;width:410px;text-align:center}
-  #op{left:790px} #vl{left:1300px;display:none}
-  #sub{position:absolute;left:0;right:0;bottom:0;height:150px;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:0 90px;text-align:center;font-size:34px;line-height:1.3}
-  #tapdot{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;border:5px solid #ffe58a;background:rgba(255,229,138,.28);opacity:0;pointer-events:none;z-index:9}
-  #end{position:absolute;inset:0;background:#0e1116;display:none;flex-direction:column;align-items:center;justify-content:center;gap:26px;z-index:20}
-  #end b{font-size:110px} #end span{font-size:44px;color:#cfd8e6}
+  #op{left:900px} #vl{left:1400px;display:none}
+  #tapdot{position:absolute;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;border:6px solid #ffe58a;background:rgba(255,229,138,.3);opacity:0;pointer-events:none;z-index:9}
+  #problem{position:absolute;inset:0;background:#0b0f16;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;z-index:15}
+  #problem .nums{display:flex;gap:140px;align-items:flex-end}
+  #problem .n{font-size:340px;font-weight:800;line-height:.95;text-align:center}
+  #problem .n small{display:block;font-size:40px;font-weight:500;color:#aab6c8;margin-top:6px}
+  #problem .a{color:#ff6b6b}
+  #problem h1{margin:30px 0 0;font-size:54px;font-weight:700;color:#cfd8e6}
+  #problem #psub{position:absolute;left:160px;right:160px;bottom:70px;text-align:center;font-size:40px;line-height:1.35;color:#e8edf6}
+  #end{position:absolute;inset:0;background:#0b0f16;display:none;flex-direction:column;align-items:center;justify-content:center;gap:26px;z-index:20}
+  #end b{font-size:140px} #end span{font-size:48px;color:#cfd8e6} #end em{font-style:normal;font-size:60px;color:#7ea2ff;font-weight:700}
 </style>
-<div id="tag"></div><div id="head"></div>
+<div id="tag"></div><div id="head"></div><div id="sub"></div>
 <div id="speech"><small></small><div></div></div>
-<div class="plabel" style="left:790px;top:8px;display:none" id="l1"></div>
 <div class="phone" id="op"><iframe id="opf" src="/" allow="microphone; geolocation"></iframe></div>
 <div class="phone" id="vl"><iframe id="vlf" src="about:blank" allow="microphone"></iframe></div>
-<div id="sub"></div><div id="tapdot"></div>
-<div id="end"><b>Gram Awaaz</b><span>gram-awaaz.vercel.app</span><span>github.com/FarhanImtiaz/Gram-Awaaz</span><span>Voice-first, sealed, multilingual Gram Sabha minutes</span></div>
+<div id="tapdot"></div>
+<div id="problem"><div class="nums"><div class="n">68<small>came to the Gram Sabha</small></div><div class="n a">183<small>the register said</small></div></div><h1>Himachal Pradesh. The record is written afterwards, by hand.</h1><div id="psub"></div></div>
+<div id="end"><b>Gram Awaaz</b><em>Try it: gram-awaaz.vercel.app</em><span>Code: github.com/FarhanImtiaz/Gram-Awaaz</span><span>Sealed, multilingual Gram Sabha minutes</span></div>
 <script>
   const $=(s)=>document.querySelector(s);
   let capTimer=[];
   window.setScene=(tag,head,chunks,ms)=>{
     $('#tag').textContent=tag;$('#head').textContent=head;
+    const big=$('#problem').style.display!=='none';const el=big?$('#psub'):$('#sub');
     capTimer.forEach(clearTimeout);capTimer=[];
-    const w=chunks.map(c=>c.split(/\s+/).length),sum=w.reduce((a,b)=>a+b,0);let at=0;
-    chunks.forEach((c,i)=>{capTimer.push(setTimeout(()=>{$('#sub').textContent=c},at));at+=ms*w[i]/sum});
+    const w=chunks.map(c=>c.split(/\\s+/).length),sum=w.reduce((a,b)=>a+b,0);let at=0;
+    chunks.forEach((c,i)=>{capTimer.push(setTimeout(()=>{el.textContent=c},at));at+=ms*w[i]/sum});
   };
+  window.hideProblem=()=>{$('#problem').style.display='none'};
   window.speech=(label,text)=>{const s=$('#speech');s.style.display='block';s.querySelector('small').textContent=label;s.querySelector('div').textContent=text};
   window.clearSpeech=()=>{$('#speech').style.display='none'};
   window.tapAt=(x,y)=>{const d=$('#tapdot');d.style.left=x+'px';d.style.top=y+'px';d.animate([{opacity:1,transform:'scale(1.5)'},{opacity:0,transform:'scale(.6)'}],{duration:650});};
@@ -141,6 +150,7 @@ async function main() {
   await scene(0, "THE PROBLEM", "68 people came. The register said 183.", async () => { await page.waitForTimeout(500); });
 
   // 2. Open the demo meeting
+  await call("hideProblem");
   await scene(1, "ONE PHONE", "One phone. One speaker at a time.", async () => {
     await tap(op.getByRole("button", { name: /Open demo meeting/ }), 1200);
   });
