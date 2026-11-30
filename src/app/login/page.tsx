@@ -32,12 +32,12 @@ export default function LoginPage() {
           <Mic size={52} color="#FFE58A" />
         </div>
         <h1 className="text-[38px] font-bold leading-tight">Gram Awaaz</h1>
-        <p className="text-[19px] text-muted">हर ग्राम सभा की आवाज़</p>
+        <p className="text-[19px] text-muted">{t(lang, "tagline")}</p>
       </div>
       <Grow />
-      <label htmlFor="name" className="mb-2 text-[19px] font-semibold">नाम · Name</label>
+      <label htmlFor="name" className="mb-2 text-[19px] font-semibold">{t(lang, "name")}</label>
       <input id="name" className="field" value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" />
-      <label htmlFor="panchayat" className="mb-2 mt-4 text-[19px] font-semibold">ग्राम पंचायत</label>
+      <label htmlFor="panchayat" className="mb-2 mt-4 text-[19px] font-semibold">{t(lang, "panchayat")}</label>
       <input id="panchayat" className="field" value={panchayat} onChange={(e) => setPanchayat(e.target.value)} />
       <label htmlFor="phone" className="mb-2 mt-4 text-[19px] font-semibold">{t(lang, "mobile")}</label>
       <div className="flex h-[72px] items-center gap-3 rounded-[18px] border-[3px] border-ink bg-white px-[18px] focus-within:border-voice">

@@ -7,6 +7,8 @@ import { Screen } from "@/components/Screen";
 import { Alert, Back, Check } from "@/components/icons";
 import { lookupSeal } from "@/lib/client";
 import { listMeetings } from "@/lib/db";
+import { t } from "@/lib/i18n";
+import { useSettings } from "@/lib/settings";
 import { canonicalJson, changedLines, computeSeal, sha256Hex } from "@/lib/seal";
 
 // Public seal check. Anyone enters the code; the page fetches the sealed
@@ -17,6 +19,7 @@ type Lookup = { code: string; hash: string; payload: string; created_at: string 
 
 export default function VerifyClient() {
   const params = useSearchParams();
+  const [{ uiLang: lang }] = useSettings();
   const [code, setCode] = useState(params.get("code") ?? "");
   const [sealed, setSealed] = useState<Lookup | null>(null);
   const [copy, setCopy] = useState("");
@@ -74,22 +77,22 @@ export default function VerifyClient() {
     <Screen className="gap-4">
       <div className="flex items-center gap-3">
         <Link href="/" className="btn-icon" aria-label="Back"><Back size={22} /></Link>
-        <h1 className="text-[24px] font-bold">सील जाँचें · Check a seal</h1>
+        <h1 className="text-[24px] font-bold">{t(lang, "verify")}</h1>
       </div>
-      <label htmlFor="code" className="text-lg font-semibold">Seal code</label>
+      <label htmlFor="code" className="text-lg font-semibold">{t(lang, "sealCode")}</label>
       <input id="code" className="field uppercase tracking-[0.08em]" placeholder="GA-XXXX" value={code} onChange={(e) => setCode(e.target.value)} />
-      <button className="btn-main" onClick={() => find()} disabled={!code.trim()}>Check</button>
+      <button className="btn-main" onClick={() => find()} disabled={!code.trim()}>{t(lang, "verifyBtn")}</button>
       {error && <p className="text-xl font-bold text-no">{error}</p>}
 
       {sealed && result && (
         result.same ? (
           <div className="flex items-center gap-3 rounded-3xl bg-yes p-5 text-white">
             <Check size={40} color="#fff" />
-            <div><p className="text-[26px] font-bold">Same · सही है</p><p>Sealed {new Date(sealed.created_at).toLocaleString()}</p></div>
+            <div><p className="text-[26px] font-bold">{t(lang, "same")}</p><p>{new Date(sealed.created_at).toLocaleString()}</p></div>
           </div>
         ) : (
           <div className="flex flex-col gap-2 rounded-3xl border-4 border-no bg-white p-5">
-            <div className="flex items-center gap-3"><Alert size={40} color="#C62828" /><p className="text-[26px] font-bold text-no">Changed · बदला गया</p></div>
+            <div className="flex items-center gap-3"><Alert size={40} color="#C62828" /><p className="text-[26px] font-bold text-no">{t(lang, "changed")}</p></div>
             {result.lines.map((l) => (
               <p key={l.line} className="text-sm"><span className="text-muted line-through">{l.was}</span><br /><span className="rounded bg-mark px-1 font-semibold">{l.now}</span></p>
             ))}
@@ -99,7 +102,7 @@ export default function VerifyClient() {
 
       {sealed && (
         <>
-          <label htmlFor="copy" className="text-lg font-semibold">Copy of the minutes (try changing a word)</label>
+          <label htmlFor="copy" className="text-lg font-semibold">{t(lang, "copyMinutes")}</label>
           <textarea id="copy" className="min-h-72 w-full rounded-[18px] border-[3px] border-ink bg-white p-3 font-mono text-xs outline-none focus:border-voice" value={copy} onChange={(e) => setCopy(e.target.value)} />
         </>
       )}

@@ -91,20 +91,20 @@ export default function NewMeetingPage() {
         <Link href="/" className="btn-icon" aria-label="Back"><Back size={22} /></Link>
         <h1 className="text-[24px] font-bold">{t(s.uiLang, "newMeeting")}</h1>
       </div>
-      <label className="text-lg font-semibold" htmlFor="village">ग्राम पंचायत</label>
+      <label className="text-lg font-semibold" htmlFor="village">{t(s.uiLang, "panchayat")}</label>
       <input id="village" className="field" value={village} onChange={(e) => setVillage(e.target.value)} />
-      <label className="text-lg font-semibold" htmlFor="date">तारीख · Date</label>
+      <label className="text-lg font-semibold" htmlFor="date">{t(s.uiLang, "date")}</label>
       <input id="date" type="date" className="field" value={date} onChange={(e) => setDate(e.target.value)} />
-      <label className="text-lg font-semibold" htmlFor="venue">जगह · Venue</label>
+      <label className="text-lg font-semibold" htmlFor="venue">{t(s.uiLang, "venue")}</label>
       <input id="venue" className="field" value={venue} onChange={(e) => setVenue(e.target.value)} />
-      <button className="btn-line" onClick={useHere}>{gps ? "Venue location saved ✓" : "Use my location as venue"}</button>
-      <label className="text-lg font-semibold" htmlFor="agenda">विषय · Agenda (comma separated)</label>
+      <button className="btn-line" onClick={useHere}>{gps ? t(s.uiLang, "locationSaved") : t(s.uiLang, "useLocation")}</button>
+      <label className="text-lg font-semibold" htmlFor="agenda">{t(s.uiLang, "agenda")}</label>
       <input id="agenda" className="field text-xl" value={agenda} onChange={(e) => setAgenda(e.target.value)} placeholder="Paani, Sadak" />
-      <label className="text-lg font-semibold" htmlFor="lang">सभा की भाषा · Meeting language</label>
+      <label className="text-lg font-semibold" htmlFor="lang">{t(s.uiLang, "meetingLanguage")}</label>
       <select id="lang" className="field" value={language} onChange={(e) => setLanguage(e.target.value as LangCode)}>
         {LANGUAGES.map((l) => <option key={l.code} value={l.code}>{l.native}</option>)}
       </select>
-      <label className="text-lg font-semibold" htmlFor="voters">मतदाता · Voters ({voters.length})</label>
+      <label className="text-lg font-semibold" htmlFor="voters">{t(s.uiLang, "voters")} ({voters.length})</label>
       <textarea
         id="voters"
         className="min-h-36 w-full rounded-[18px] border-[3px] border-ink bg-white p-4 text-lg outline-none focus:border-voice"
@@ -114,10 +114,10 @@ export default function NewMeetingPage() {
       />
       {note && <p className="font-semibold text-no">{note}</p>}
       <button className="btn-main mt-2" disabled={busy || !village || !venue} onClick={() => create(true)}>
-        Notice भेजें · Send notice
+        {t(s.uiLang, "sendNotice")}
       </button>
       <button className="btn-line" disabled={busy || !village || !venue} onClick={() => create(false)}>
-        Save without notice
+        {t(s.uiLang, "saveNoNotice")}
       </button>
     </Screen>
   );

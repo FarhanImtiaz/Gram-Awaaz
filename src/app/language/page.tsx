@@ -31,7 +31,7 @@ export default function LanguagePage() {
   return (
     <Screen>
       <div className="flex items-center justify-between">
-        <h1 className="text-[26px] font-bold">भाषा · Language</h1>
+        <h1 className="text-[26px] font-bold">{t(picked, "language")}</h1>
         <button className="btn-icon" aria-label="Close" onClick={() => goBack(router)}><Close size={22} /></button>
       </div>
       <button

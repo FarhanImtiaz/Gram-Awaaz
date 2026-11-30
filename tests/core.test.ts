@@ -209,3 +209,30 @@ test("UI strings use only their own script (no letters from another Indian scrip
     }
   }
 });
+
+test("screens have no hard-coded Hindi text (all labels go through t())", async () => {
+  const { readdirSync, readFileSync, statSync } = await import("node:fs");
+  const { join } = await import("node:path");
+  const files: string[] = [];
+  const walk = (d: string) => {
+    for (const f of readdirSync(d)) {
+      const p = join(d, f);
+      if (statSync(p).isDirectory()) walk(p);
+      else if (p.endsWith(".tsx")) files.push(p);
+    }
+  };
+  walk("src/app");
+  walk("src/components");
+  const bad = files.filter((f) => /[ऀ-ॿ]/.test(readFileSync(f, "utf8")));
+  assert.deepEqual(bad, []);
+});
+
+test("every language has the form labels", () => {
+  for (const l of LANGUAGES) {
+    for (const k of ["tagline", "name", "panchayat", "date", "venue", "sealCode", "same", "changed"] as const) {
+      assert.ok(t(l.code, k).length > 0, `${l.code} ${k}`);
+    }
+  }
+  assert.notEqual(t("ta-IN", "panchayat"), t("hi-IN", "panchayat"));
+  assert.notEqual(t("te-IN", "same"), t("hi-IN", "same"));
+});

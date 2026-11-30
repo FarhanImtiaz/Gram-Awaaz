@@ -67,7 +67,7 @@ export default function MeetingPage() {
     return (
       <Screen className="items-center justify-center gap-4 text-center">
         <p className="text-2xl font-bold">Not locked yet.</p>
-        <Link className="btn-main" href={`/meeting/${id}/live`}>Open meeting</Link>
+        <Link className="btn-main" href={`/meeting/${id}/live`}>{t(meeting.meetingLanguage, "openMeeting")}</Link>
       </Screen>
     );
   }
@@ -158,7 +158,7 @@ export default function MeetingPage() {
 
       {meeting.minutes && (meeting.minutes.demands.length > 0 || meeting.minutes.objections.length > 0) && (
         <details className="card">
-          <summary className="text-lg font-bold">Minutes</summary>
+          <summary className="text-lg font-bold">{t(lang, "minutes")}</summary>
           <ul className="mt-2 flex flex-col gap-1.5">
             {meeting.minutes.demands.map((d, i) => <li key={`d${i}`}><b>{d.by}{d.ward ? ` (ward ${d.ward})` : ""}:</b> {d.text}</li>)}
             {meeting.minutes.objections.map((o, i) => <li key={`o${i}`} className="text-no"><b>Objection · {o.by}:</b> {o.text}</li>)}

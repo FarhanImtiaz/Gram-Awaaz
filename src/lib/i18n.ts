@@ -26,7 +26,10 @@ type Key =
   | "logout" | "menu" | "start" | "lock" | "wereYouThere" | "reading"
   | "speakLanguage" | "ok" | "mobile" | "continue" | "otpBySpeech" | "manyVoices"
   | "notClear" | "loadDemo" | "speakerUnknown" | "listening" | "decisionN" | "readAloud"
-  | "gramSabha" | "answerByVoice" | "thanks";
+  | "gramSabha" | "answerByVoice" | "thanks"
+  | "tagline" | "name" | "panchayat" | "date" | "venue" | "agenda" | "meetingLanguage"
+  | "sendNotice" | "saveNoNotice" | "useLocation" | "locationSaved" | "sealCode" | "verifyBtn"
+  | "same" | "changed" | "openMeeting" | "minutes" | "backToMeeting" | "voiceCommands" | "copyMinutes";
 
 const hi: Record<Key, string> = {
   next: "अगला वक्ता", repeat: "दोबारा", decisions: "फ़ैसले",
@@ -42,6 +45,12 @@ const hi: Record<Key, string> = {
   notClear: "साफ़ नहीं", loadDemo: "डेमो सभा खोलें", speakerUnknown: "नाम बताइए",
   listening: "सुन रहे हैं", decisionN: "फ़ैसला", readAloud: "सुनाएँ",
   gramSabha: "ग्राम सभा", answerByVoice: "या बोलकर जवाब दें", thanks: "धन्यवाद",
+  tagline: "हर ग्राम सभा की आवाज़", name: "नाम", panchayat: "ग्राम पंचायत", date: "तारीख", venue: "जगह",
+  agenda: "विषय (कॉमा से अलग)", meetingLanguage: "सभा की भाषा", sendNotice: "नोटिस भेजें",
+  saveNoNotice: "बिना नोटिस सहेजें", useLocation: "मेरी लोकेशन को जगह बनाएँ", locationSaved: "लोकेशन सहेजी ✓",
+  sealCode: "सील कोड", verifyBtn: "जाँचें", same: "सही है", changed: "बदला गया", openMeeting: "सभा खोलें",
+  minutes: "कार्यवृत्त", backToMeeting: "सभा पर लौटें", voiceCommands: "बोलकर आदेश",
+  copyMinutes: "कार्यवृत्त की प्रति (कोई शब्द बदलकर देखें)",
 };
 
 const mr: Partial<Record<Key, string>> = {
@@ -75,6 +84,12 @@ const en: Partial<Record<Key, string>> = {
   manyVoices: "Many voices", notClear: "Not clear", loadDemo: "Open demo meeting",
   speakerUnknown: "Say your name", listening: "Listening", decisionN: "Decision", readAloud: "Read aloud",
   gramSabha: "Gram Sabha", answerByVoice: "Or answer by voice", thanks: "Thank you",
+  tagline: "Every Gram Sabha's voice", name: "Name", panchayat: "Gram Panchayat", date: "Date", venue: "Venue",
+  agenda: "Agenda (comma separated)", meetingLanguage: "Meeting language", sendNotice: "Send notice",
+  saveNoNotice: "Save without notice", useLocation: "Use my location as venue", locationSaved: "Location saved ✓",
+  sealCode: "Seal code", verifyBtn: "Check", same: "Same", changed: "Changed", openMeeting: "Open meeting",
+  minutes: "Minutes", backToMeeting: "Back to the meeting", voiceCommands: "Voice commands",
+  copyMinutes: "Copy of the minutes (try changing a word)",
 };
 
 const TABLES: Partial<Record<LangCode, Partial<Record<Key, string>>>> = {

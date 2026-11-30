@@ -71,7 +71,7 @@ export default function ReadbackPage() {
       <Screen className="items-center justify-center gap-4 text-center">
         <p className="text-2xl font-bold">No decisions yet.</p>
         <p className="text-muted">The chair says &ldquo;Prastav: …&rdquo; to add one.</p>
-        <Link className="btn-line" href={`/meeting/${id}/live`}>Back to the meeting</Link>
+        <Link className="btn-line" href={`/meeting/${id}/live`}>{t(meeting.meetingLanguage, "backToMeeting")}</Link>
       </Screen>
     );
   }
