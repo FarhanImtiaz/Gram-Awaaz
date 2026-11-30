@@ -10,11 +10,11 @@ import { Arrow, Menu, Mic } from "@/components/icons";
 import { card, speak, stt } from "@/lib/client";
 import { splitTrailingCommand, type Intent } from "@/lib/commands";
 import { newId, putBlob } from "@/lib/db";
-import { langName, t } from "@/lib/i18n";
+import { LANGUAGES, langName, t } from "@/lib/i18n";
 import { useChunkRecorder, type ChunkInfo } from "@/lib/recorder";
 import { template } from "@/lib/templates";
 import { useMeeting } from "@/lib/useMeeting";
-import type { Meeting, Turn } from "@/lib/types";
+import type { LangCode, Meeting, Turn } from "@/lib/types";
 
 // Live recording. One speaker at a time: each speaker says their name and
 // ward first; the operator says "Agla vakta" (or taps Next) between speakers.
@@ -194,9 +194,20 @@ export default function LivePage() {
       <div className="w-full">
         <TopBar
           left={<><Link href="/menu" className="btn-icon" aria-label="Menu"><Menu size={24} /></Link><span className="truncate text-[22px] font-bold">{meeting.village || "Gram Awaaz"}</span></>}
-          right={rec.recording ? (
-            <span className="flex items-center gap-2 text-lg font-bold"><span className="h-3 w-3 animate-pulse rounded-full bg-no" />{mm}:{ss}</span>
-          ) : null}
+          right={
+            <span className="flex items-center gap-3">
+              {rec.recording && <span className="flex items-center gap-2 text-lg font-bold"><span className="h-3 w-3 animate-pulse rounded-full bg-no" />{mm}:{ss}</span>}
+              {/* The panchayat can switch the language the phone speaks and shows at any time. */}
+              <select
+                aria-label={t(lang, "meetingLanguage")}
+                className="h-12 max-w-[9rem] rounded-[14px] border-2 border-ink bg-white px-2 text-lg font-bold"
+                value={meeting.meetingLanguage}
+                onChange={(e) => update((x) => ({ ...x, meetingLanguage: e.target.value as LangCode }))}
+              >
+                {LANGUAGES.map((l) => <option key={l.code} value={l.code}>{l.native}</option>)}
+              </select>
+            </span>
+          }
         />
         <StatusBanner />
       </div>

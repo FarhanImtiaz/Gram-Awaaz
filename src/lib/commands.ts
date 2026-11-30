@@ -14,11 +14,33 @@ function norm(s: string): string {
 }
 
 const COMMANDS: Record<Exclude<Intent, "none">, string[]> = {
-  start: ["sabha shuru karo", "sabha shuru", "सभा शुरू करो", "सभा शुरू", "सभा सुरू करा", "kootam thodangu", "கூட்டம் தொடங்கு", "start meeting"],
-  next_speaker: ["agla vakta", "agla wakta", "अगला वक्ता", "अगला", "पुढचा वक्ता", "पुढचा", "porer bokta", "পরের বক্তা", "adutha pechalar", "அடுத்த பேச்சாளர்", "next speaker"],
-  repeat: ["dobara", "दोबारा", "पुन्हा", "punha", "மீண்டும்", "meendum", "আবার", "abar", "repeat", "again"],
-  read_back: ["faisle sunao", "फ़ैसले सुनाओ", "फैसले सुनाओ", "फ़ैसले", "फैसले", "निर्णय ऐकवा", "निर्णय", "read back", "decisions"],
-  lock: ["sabha band karo", "सभा बंद करो", "सभा बंद करा", "सभा बंद", "lock meeting", "kootam mudi"],
+  start: [
+    "sabha shuru karo", "sabha shuru kijiye", "sabha shuru", "shuru karo", "सभा शुरू करो", "सभा शुरू कीजिए", "सभा शुरू", "सभा सुरू करा",
+    "kootam thodangu", "கூட்டம் தொடங்கு", "start meeting", "start the meeting", "begin meeting",
+  ],
+  next_speaker: [
+    "agla vakta", "agla wakta", "agle vakta", "agla bolne wala", "अगला वक्ता", "अगले वक्ता", "अगला", "पुढचा वक्ता", "पुढचा", "pudhcha vakta", "pudhcha",
+    "porer bokta", "পরের বক্তা", "adutha pechalar", "அடுத்த பேச்சாளர்", "tarvata vakta", "తదుపరి వక్త", "munde bhashanakara", "ಮುಂದಿನ ಭಾಷಣಕಾರ",
+    "aagla vakta", "આગળના વક્તા", "agla bolara", "ਅਗਲਾ ਬੁਲਾਰਾ", "aduttha prabhashakan", "അടുത്ത പ്രഭാഷകൻ", "parabarti bakta", "ପରବର୍ତ୍ତୀ ବକ୍ତା",
+    "next speaker", "next please",
+  ],
+  repeat: [
+    // "dobara" in its many spellings, with or without "bolein / boliye / bolo"
+    "dobara", "dubara", "dobaara", "dubaara", "doobara", "dobara bolein", "dobara boliye", "dobara bolo", "dubara bolein", "dubara boliye", "dubara bolo",
+    "phir se", "fir se", "phir se bolo", "phir se boliye", "ek baar aur", "ek bar aur", "ek baar phir",
+    "दोबारा", "दुबारा", "दोबारा बोलें", "दोबारा बोलिए", "दुबारा बोलें", "दुबारा बोलिए", "फिर से", "फिर से बोलिए", "एक बार और",
+    "पुन्हा", "punha", "punha bola", "மீண்டும்", "meendum", "meendum sollunga", "আবার", "abar", "abar bolun", "আবার বলুন",
+    "malli", "మళ్ళీ", "matte", "ಮತ್ತೆ", "pharithi", "ફરીથી", "ਦੁਬਾਰਾ", "veendum", "വീണ്ടും", "puni", "ପୁଣି",
+    "repeat", "repeat please", "again", "say again", "say that again", "once more",
+  ],
+  read_back: [
+    "faisle sunao", "faisle sunaiye", "faisle padho", "फ़ैसले सुनाओ", "फैसले सुनाओ", "फ़ैसले सुनाइए", "फैसले सुनाइए", "फ़ैसले", "फैसले",
+    "निर्णय ऐकवा", "निर्णय", "read back", "read the decisions", "decisions",
+  ],
+  lock: [
+    "sabha band karo", "sabha band kijiye", "sabha samapt karo", "सभा बंद करो", "सभा बंद कीजिए", "सभा समाप्त करो", "सभा बंद करा", "सभा बंद",
+    "lock meeting", "lock the meeting", "close meeting", "kootam mudi",
+  ],
 };
 
 /** Match a short phrase to a command. Only phrases of <= 5 words count. */

@@ -170,11 +170,11 @@ test("every language has a complete UI string table (no Hindi leaking in)", () =
   }
 });
 
-test("templates: every language gets speakable read-back, and a translation flag if not hand-written", () => {
+test("templates: every language has a hand-written, speakable read-back", () => {
   for (const l of LANGUAGES) {
     const { tpl, needsTranslation } = template(l.code);
     assert.match(tpl.readback(2, "x"), /2/);
-    assert.equal(needsTranslation, !["hi-IN", "mr-IN", "ta-IN", "en-IN"].includes(l.code));
+    assert.equal(needsTranslation, false);
   }
 });
 
@@ -235,4 +235,33 @@ test("every language has the form labels", () => {
   }
   assert.notEqual(t("ta-IN", "panchayat"), t("hi-IN", "panchayat"));
   assert.notEqual(t("te-IN", "same"), t("hi-IN", "same"));
+});
+
+test("every language has its own spoken prompts (no Hindi fallback)", () => {
+  const range: Record<string, RegExp> = {
+    "hi-IN": /[ऀ-ॿ]/, "mr-IN": /[ऀ-ॿ]/, "bn-IN": /[ঀ-৿]/, "ta-IN": /[஀-௿]/,
+    "te-IN": /[ఀ-౿]/, "kn-IN": /[ಀ-೿]/, "od-IN": /[଀-୿]/, "gu-IN": /[઀-૿]/,
+    "pa-IN": /[਀-੿]/, "ml-IN": /[ഀ-ൿ]/, "en-IN": /[A-Za-z]/,
+  };
+  for (const l of LANGUAGES) {
+    const { tpl, needsTranslation } = template(l.code);
+    assert.equal(needsTranslation, false, `${l.code} needs a template`);
+    for (const s of [tpl.attendance, tpl.askName, tpl.oneAtATime, tpl.louder, tpl.notice("2026-12-01", "X"), tpl.readback(1, "X")]) {
+      assert.ok(range[l.code].test(s), `${l.code}: ${s}`);
+    }
+    if (l.code !== "hi-IN" && l.code !== "mr-IN") assert.notEqual(tpl.askName, template("hi-IN").tpl.askName);
+  }
+});
+
+test("'say it again' works in many spellings and languages", () => {
+  for (const p of ["dobara", "dubara bolein", "Dubara bolo!", "dobara boliye", "phir se bolo", "ek baar aur", "दुबारा बोलिए", "फिर से", "say that again", "repeat please", "மீண்டும்", "మళ్ళీ", "ફરીથી", "ਦੁਬਾਰਾ", "വീണ്ടും", "ପୁଣି"]) {
+    assert.equal(matchCommand(p), "repeat", p);
+  }
+  assert.equal(matchCommand("agle vakta"), "next_speaker");
+  assert.equal(matchCommand("next please"), "next_speaker");
+  assert.equal(matchCommand("sabha shuru kijiye"), "start");
+  assert.equal(matchCommand("sabha samapt karo"), "lock");
+  assert.equal(matchCommand("faisle sunaiye"), "read_back");
+  assert.equal(matchCommand("hamare gaon mein paani nahi hai"), "none");
+  assert.deepEqual(splitTrailingCommand("paani ki tanki chahiye dubara bolein"), { text: "paani ki tanki chahiye", intent: "repeat" });
 });
