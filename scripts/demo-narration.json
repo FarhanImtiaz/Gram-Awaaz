@@ -1,0 +1,11 @@
+[
+ "Here's the thing about Gram Sabhas. In one Himachal village, 68 people turned up. The register said 183. That register gets written later, by hand, after everyone's gone home. That's where it gets faked. So we built Gram Awaaz.",
+ "This is the live app in demo mode, so it runs with no keys. Speech here is scripted; with keys, Sarvam does the listening. I'll open a sample meeting from a village called Ramgaon.",
+ "The secretary taps resume, and the phone listens. Each person says their name and ward, and it writes that up as a card. Sunita speaks Marathi, Murugan speaks Tamil. Say \"agla vakta\" and it moves on. If two people talk over each other, say \"dobara bolein\", and the phone asks them to go one at a time.",
+ "Now say the panchayat decides Telugu is the main language, not Hindi. You change it right here. The buttons change, and so does everything the phone says out loud. That's Telugu now.",
+ "Before the meeting ends, every decision is read back in the village's language. The room just answers out loud. Say \"haan\", and that's a yes, saved with the decision. Or tap, if it's too noisy.",
+ "Then you lock the meeting. The minutes get sealed with a SHA-256 hash, and this short code is the seal.",
+ "Now the part I care about most. Everyone on the attendance list is asked one question, in their own language: were you there? For real, that goes out on WhatsApp. Here I'll open Sunita's link myself, and she taps no. She wasn't there, so the meeting is flagged straight away. The seal doesn't change.",
+ "And anyone can check a seal. Same code, same minutes, it's green. Now I change one word. Red. One word, and it's caught.",
+ "We can't stop someone from faking a meeting. But the people it was faked about find out the same day. That's Gram Awaaz. Try it at gram-awaaz dot vercel dot app, and the code is on GitHub."
+]

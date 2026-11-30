@@ -10,17 +10,26 @@ import { startServer } from "../tests/helpers/server";
 //   npm run build
 //   DEMO_AUDIO_DIR=/path/to/narration npm run record-demo
 //
-// DEMO_AUDIO_DIR holds narration.json (nine lines) and s1.wav .. s9.wav, one per
-// scene (see docs/submission/demo-script.md). Output: docs/submission/demo-video/.
+// DEMO_AUDIO_DIR holds s1.wav .. s9.wav, one voice-over clip per scene. The words
+// shown as captions are in scripts/demo-narration.json (one line per scene).
+// Output: docs/submission/demo-video/.
+//
+// Practice mode (no audio needed): PRACTICE=1 npm run record-demo
+// writes gram-awaaz-practice.mp4, a silent cut with the captions paced at a
+// relaxed speaking speed, so you can read along while you record your voice.
 
+const PRACTICE = !!process.env.PRACTICE;
 const AUDIO = process.env.DEMO_AUDIO_DIR ?? "";
-if (!AUDIO) throw new Error("set DEMO_AUDIO_DIR to the folder with narration.json and s1.wav..s9.wav");
+if (!AUDIO && !PRACTICE) throw new Error("set DEMO_AUDIO_DIR to the folder with s1.wav..s9.wav (or PRACTICE=1 for a silent read-along cut)");
 const OUT = join(__dirname, "..", "docs", "submission", "demo-video");
 mkdirSync(OUT, { recursive: true });
 
-const lines: string[] = JSON.parse(readFileSync(join(AUDIO, "narration.json"), "utf8"));
+const lines: string[] = JSON.parse(readFileSync(join(__dirname, "demo-narration.json"), "utf8"));
+const WORDS_PER_SECOND = 2.2; // relaxed pace for the practice cut
 const seconds = (i: number) =>
-  Number(execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", join(AUDIO, `s${i + 1}.wav`)]).toString());
+  PRACTICE
+    ? lines[i].split(/\s+/).length / WORDS_PER_SECOND + 0.5
+    : Number(execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", join(AUDIO, `s${i + 1}.wav`)]).toString());
 
 const STAGE = `<!doctype html><meta charset="utf-8"><title>stage</title>
 <style>
@@ -49,7 +58,13 @@ const STAGE = `<!doctype html><meta charset="utf-8"><title>stage</title>
 <div id="end"><b>Gram Awaaz</b><span>gram-awaaz.vercel.app</span><span>github.com/FarhanImtiaz/Gram-Awaaz</span><span>Voice-first, sealed, multilingual Gram Sabha minutes</span></div>
 <script>
   const $=(s)=>document.querySelector(s);
-  window.setScene=(tag,head,sub)=>{$('#tag').textContent=tag;$('#head').textContent=head;$('#sub').textContent=sub};
+  let capTimer=[];
+  window.setScene=(tag,head,chunks,ms)=>{
+    $('#tag').textContent=tag;$('#head').textContent=head;
+    capTimer.forEach(clearTimeout);capTimer=[];
+    const w=chunks.map(c=>c.split(/\s+/).length),sum=w.reduce((a,b)=>a+b,0);let at=0;
+    chunks.forEach((c,i)=>{capTimer.push(setTimeout(()=>{$('#sub').textContent=c},at));at+=ms*w[i]/sum});
+  };
   window.speech=(label,text)=>{const s=$('#speech');s.style.display='block';s.querySelector('small').textContent=label;s.querySelector('div').textContent=text};
   window.clearSpeech=()=>{$('#speech').style.display='none'};
   window.tapAt=(x,y)=>{const d=$('#tapdot');d.style.left=x+'px';d.style.top=y+'px';d.animate([{opacity:1,transform:'scale(1.5)'},{opacity:0,transform:'scale(.6)'}],{duration:650});};
@@ -114,7 +129,8 @@ async function main() {
   async function scene(i: number, tag: string, head: string, fn: () => Promise<void>) {
     starts.push((Date.now() - recStart) / 1000 - trim);
     await call("clearSpeech");
-    await call("setScene", `${i + 1} / ${total} · ${tag}`, head, lines[i]);
+    const chunks = lines[i].match(/[^.?!]+[.?!]+["”]?\s*/g)?.map((c) => c.trim()) ?? [lines[i]];
+    await call("setScene", `${i + 1} / ${total} · ${tag}`, head, chunks, seconds(i) * 1000);
     const t = Date.now();
     await fn();
     const remain = seconds(i) * 1000 + 900 - (Date.now() - t);
@@ -154,12 +170,16 @@ async function main() {
   // 5. Read-back and spoken vote
   await scene(4, "READ BACK", "Every decision is read back and voted aloud", async () => {
     await tap(op.getByRole("button", { name: /^Decisions/ }), 2500);
-    await op.getByText(/Decision 1 \/ 2/).waitFor({ timeout: 20000 });
+    await op.getByText(/Decision 1 \/ \d/).waitFor({ timeout: 20000 });
     await tap(op.getByRole("button", { name: /Read aloud/ }), 500);
     await op.getByText(/“haan, haan, sahi hai”/).waitFor({ timeout: 40000 }); // heard by the phone
     await page.waitForTimeout(2500);
-    await op.getByText(/Decision 2 \/ 2/).waitFor({ timeout: 10000 });
-    await tap(op.getByRole("button", { name: /^No$/ }), 1500); // or just tap
+    // the number of decisions depends on how many scripted turns the recording took: tap the rest
+    for (let n = 0; n < 6 && !(await op.getByRole("button", { name: /Lock meeting/ }).isVisible()); n++) {
+      const no = op.getByRole("button", { name: /^No$/ });
+      if (await no.isVisible()) await tap(no, 1500);
+      else await page.waitForTimeout(1000);
+    }
   });
 
   // 6. Lock and seal
@@ -208,6 +228,13 @@ async function main() {
   srv.stop();
 
   // Assemble: trim the lead-in, lay each narration clip at its scene start, encode to MP4.
+  if (PRACTICE) {
+    const practice = join(OUT, "gram-awaaz-practice.mp4");
+    execFileSync("ffmpeg", ["-y", "-ss", trim.toFixed(2), "-i", videoPath, "-c:v", "libx264", "-preset", "medium", "-crf", "22", "-pix_fmt", "yuv420p", "-r", "30", "-an", practice], { stdio: "ignore" });
+    console.log(`wrote ${practice}`);
+    console.log("scene starts (s):", starts.map((x) => x.toFixed(1)).join(" "));
+    return;
+  }
   const inputs: string[] = ["-ss", trim.toFixed(2), "-i", videoPath];
   let filter = "";
   const mix: string[] = [];

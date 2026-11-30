@@ -27,7 +27,7 @@ mark{background:var(--m);padding:0 6px}
 table{border-collapse:collapse;width:100%}
 th,td{border:2px solid var(--ink);padding:9px 12px;text-align:left;font-size:21px;line-height:1.25;vertical-align:top;background:#fff}
 th{background:var(--ink);color:#fff;font-size:20px}
-.stat{font-size:92px;font-weight:800;color:var(--v);line-height:1}
+.s .row .c.v span{font-size:20px}.stat{font-size:92px;font-weight:800;color:var(--v);line-height:1}
 .stat small{display:block;font-size:24px;color:var(--ink);font-weight:500;margin-top:8px}
 a{color:var(--v);text-decoration:none;font-weight:700}
 </style></head><body>
@@ -35,127 +35,127 @@ a{color:var(--v);text-decoration:none;font-weight:700}
 <section class="s">
 <div class="k">India Runs on Voice · Round 2 · Civic services</div>
 <h1 style="margin-top:70px">Gram Awaaz</h1>
-<p class="big" style="margin-top:28px">Sealed, multilingual village-meeting minutes <mark>that can't be quietly faked.</mark></p>
-<p style="margin-top:36px;color:var(--mut)">Record by voice. Read back in the village's language. Seal. Ask everyone listed: "Kya aap aaye the?"</p>
-<div class="f"><span>Team: Gram Awaaz</span><span>Live: gram-awaaz.vercel.app</span></div>
+<p class="big" style="margin-top:28px">Village meeting minutes <mark>that can't be quietly faked.</mark></p>
+<p style="margin-top:36px;color:var(--mut)">Spoken in the village's own language. Read back before it ends. Sealed. Then everyone on the list is asked: "Kya aap aaye the?"</p>
+<div class="f"><span>Built for Scaler × Wispr Flow, India Runs on Voice</span><span>gram-awaaz.vercel.app</span></div>
 </section>
 
 <section class="s">
 <div class="k">1 · Problem</div>
-<h2>The register is written later. <span class="n">That is where it gets faked.</span></h2>
+<h2>The register gets written later. <span class="n">That's where the faking happens.</span></h2>
 <div class="row" style="margin-bottom:26px">
 <div class="c"><div class="stat">68</div><span>people came to one Himachal Gram Sabha</span></div>
 <div class="c"><div class="stat n">183</div><span>people the register later showed</span></div>
 </div>
-<ul><li>Names added. Thumbprints copied. Items added after everyone left.</li>
-<li>Villagers who can't read can't check what they signed.</li></ul>
-<div class="f"><span>Sources: Himachalscape (68 vs 183); Tribune (pradhan suspended, 11 villagers denied signing); Mongabay (Chhattisgarh) – as cited in docs/PLAN.md</span><span>2</span></div>
+<ul><li>Names get added. Thumbprints get copied. Items appear after everyone has gone home.</li>
+<li>Someone who can't read has no way to check what they signed.</li></ul>
+<div class="f"><span>Sources: Himachalscape (68 vs 183); The Tribune (a pradhan suspended, 11 villagers denied signing); Mongabay (Chhattisgarh). Worth re-reading the links before quoting.</span><span>2</span></div>
 </section>
 
 <section class="s">
 <div class="k">2 · Solution</div>
-<h2>One phone. One speaker at a time. <span class="v">Everyone gets to check.</span></h2>
+<h2>One phone, one speaker at a time. <span class="v">Then anyone can check.</span></h2>
 <ul>
-<li>Speaks, not types: <b>11 Indian languages</b> in, minutes out. The village picks the language; the phone speaks it.</li>
-<li>Every decision <mark>read back aloud</mark>; the room says "haan" or "nahi".</li>
-<li>Minutes <b>sealed</b> with a SHA-256 hash and a public verify page.</li>
-<li>Everyone listed gets <b>"Kya aap aaye the?"</b> the same day.</li>
+<li>You speak, nobody types. <b>11 Indian languages</b>, and the village chooses which one the phone speaks back.</li>
+<li>Every decision is <mark>read back aloud</mark>, and the room answers "haan" or "nahi".</li>
+<li>The minutes are <b>sealed</b> with a SHA-256 code, and a public page checks it.</li>
+<li>Everyone on the list gets <b>"Kya aap aaye the?"</b> the same day.</li>
 </ul>
-<p style="margin-top:20px;color:var(--mut);font-size:24px">Villagers install nothing. Works with no signal, uploads later.</p>
-<div class="f"><span>"11 languages": Sarvam speech model list per docs/PLAN.md and README (Hindi, Marathi, Tamil and 8 more)</span><span>3</span></div>
+<p style="margin-top:20px;color:var(--mut);font-size:24px">Villagers install nothing. It keeps working with no signal and uploads later.</p>
+<div class="f"><span>11 languages: Hindi, Marathi, Tamil, Bengali, Telugu, Kannada, Gujarati, Punjabi, Malayalam, Odia and English.</span><span>3</span></div>
 </section>
 
 <section class="s">
 <div class="k">How it works</div>
-<h2>Record → Read back → Seal → Attendance check</h2>
+<h2>Record, read back, seal, then ask who was there</h2>
 <div class="row" style="align-items:stretch">
-<div class="c v"><b>1 Record</b><span>Speaker says name and ward. Speech to text, card with translation.</span></div>
+<div class="c v"><b>1 Record</b><span>Each speaker says their name and ward. The phone turns it into a card.</span></div>
 <div class="arrow">→</div>
-<div class="c v"><b>2 Read back</b><span>Each decision spoken in the village's language. Vote by voice: haan / nahi.</span></div>
+<div class="c v"><b>2 Read back</b><span>Every decision is spoken in the village's language. The room votes aloud: haan or nahi.</span></div>
 <div class="arrow">→</div>
-<div class="c v"><b>3 Seal</b><span>Minutes locked. SHA-256 hash, short code, QR. Any change shows "Changed".</span></div>
+<div class="c v"><b>3 Seal</b><span>Minutes locked with a short code and a QR. Change a word and it says "Changed".</span></div>
 <div class="arrow">→</div>
-<div class="c v"><b>4 Check</b><span>WhatsApp to every name listed: "Were you there?" A "nahi" turns the meeting red.</span></div>
+<div class="c v"><b>4 Check</b><span>Everyone listed is asked "Were you there?" One "nahi" flags the meeting.</span></div>
 </div>
-<p style="margin-top:34px;font-size:26px">Voice commands for every action ("Agla vakta", "Faisle sunao", "Sabha band karo"), <b>big buttons as backup</b>.</p>
-<div class="f"><span>Tested end to end on 30 Nov 2026: 107 automated tests (unit, API, and a browser run with a simulated microphone). Still to test: real voices on a real phone.</span><span>4</span></div>
+<p style="margin-top:22px;font-size:24px">Every action has a spoken command ("Agla vakta", "Faisle sunao", "Sabha band karo") and a big button as backup.</p>
+<div class="f"><span>107 automated tests pass (unit, API, and a full browser run with a simulated microphone). Not yet tested: real voices on a real phone.</span><span>4</span></div>
 </section>
 
 <section class="s">
-<div class="k">Trust · Threat model</div>
-<h2>What stops a faked meeting?</h2>
+<div class="k">Trust</div>
+<h2>How would someone fake a meeting, and what catches it?</h2>
 <table>
-<tr><th style="width:36%">Attack</th><th>What catches it</th></tr>
-<tr><td>Padded attendance list</td><td>"Kya aap aaye the?" to every listed name. "Nahi" replies flag the meeting the same day.</td></tr>
-<tr><td>Edit minutes after the meeting</td><td>SHA-256 seal. Public verify page turns red on one changed word.</td></tr>
-<tr><td>Staged meeting, few voices</td><td>Flags computed, never stored: claimed attendance vs distinct speakers and "nahi" count.</td></tr>
-<tr><td>AI mishears a decision</td><td>Every decision read aloud and confirmed by voice before sealing.</td></tr>
+<tr><th style="width:36%">The trick</th><th>What catches it</th></tr>
+<tr><td>Padded attendance list</td><td>Everyone listed is asked "Kya aap aaye the?". Any "nahi" flags the meeting that day.</td></tr>
+<tr><td>Edit minutes after the meeting</td><td>The seal. Change one word and the public check page turns red.</td></tr>
+<tr><td>Staged meeting, few voices</td><td>The app compares claimed attendance with the voices actually recorded, and counts the "nahi" replies.</td></tr>
+<tr><td>AI mishears a decision</td><td>Every decision is read aloud and confirmed by the room before sealing.</td></tr>
 </table>
-<p style="margin-top:18px;font-size:24px"><b>Honest limit:</b> the seal proves minutes were not changed. It does <b>not</b> prove the meeting happened; attendance checks do that.</p>
-<div class="f"><span>Source: docs/PLAN.md threats section; docs/BUILD_PLAN.md "Known limits"</span><span>5</span></div>
+<p style="margin-top:18px;font-size:24px"><b>One honest limit:</b> the seal shows the minutes weren't changed. It can't show the meeting happened. The attendance check is what does that.</p>
+<div class="f"><span>Voice isn't biometric proof and some tribal dialects aren't recognised yet.</span><span>5</span></div>
 </section>
 
 <section class="s">
-<div class="k">3 · Who it is for</div>
+<div class="k">3 · Who it's for</div>
 <h2>Every village that holds a Gram Sabha</h2>
 <div class="row">
 <div class="c"><div class="stat" style="font-size:64px">2.5 lakh+</div><span>gram panchayats in India</span></div>
 <div class="c"><div class="stat" style="font-size:64px">83 crore</div><span>people lived in villages, Census 2011</span></div>
 <div class="c"><div class="stat" style="font-size:64px">2–4</div><span>Gram Sabhas per village per year</span></div>
 </div>
-<ul style="margin-top:20px"><li><b>Secretaries and chairs</b> run the app. <b>Any villager</b> can record.</li>
-<li><b>Villagers</b> who can't read: they listen and reply on WhatsApp.</li>
-<li>Also: NGOs running social audits, block offices, journalists.</li></ul>
-<div class="f"><span>Sources: docs/PLAN.md (Vikaspedia: meeting frequency; Census 2011: rural population). Figures taken from our plan, not re-verified for this deck.</span><span>6</span></div>
+<ul style="margin-top:20px"><li><b>Secretaries and chairs</b> run it. <b>Any villager</b> can record.</li>
+<li>Villagers who can't read can still listen, and reply on WhatsApp.</li>
+<li>It also suits NGOs doing social audits, block offices and journalists.</li></ul>
+<div class="f"><span>Sources: Census 2011 (rural population); Vikaspedia (meeting frequency). Quoted from our planning notes; confirm before relying on them.</span><span>6</span></div>
 </section>
 
 <section class="s">
-<div class="k">4 · Dependencies · what if each fails or gets costly</div>
+<div class="k">4 · What it depends on</div>
 <table>
 <tr><th style="width:17%">Service</th><th style="width:20%">Used for</th><th>If it fails (from the code)</th><th style="width:21%">Cost note</th></tr>
-<tr><td><b>Sarvam AI</b></td><td>Speech to text, translate, voice</td><td>No key: scripted demo turns, browser voice reads back. Timeouts 15–30 s; recording stays on the phone (IndexedDB) so nothing is lost.</td><td>Listed ₹30/hr speech (₹45 with speaker labels), ₹30 per 10,000 chars voice</td></tr>
-<tr><td><b>Google Gemini</b></td><td>Speaker cards, yes/no, minutes</td><td>10 s timeout, retry once, then backup model; then rule-based parser (names, wards, haan/nahi) and template minutes.</td><td>To be measured</td></tr>
-<tr><td><b>Twilio WhatsApp</b></td><td>Attendance check</td><td>No key: messages logged, app continues. Send error is returned, not fatal. Real rollout needs approved templates.</td><td>To be measured</td></tr>
-<tr><td><b>Supabase</b></td><td>Seals, replies</td><td>No key: in-memory store (dev only). Meeting data stays on the phone offline-first.</td><td>To be measured</td></tr>
-<tr><td><b>Vercel</b></td><td>Hosting</td><td>App also runs with <b>docker compose up</b>, no keys needed.</td><td>To be measured</td></tr>
+<tr><td><b>Sarvam AI</b></td><td>Listening, translation, voice</td><td>Fails or no key: demo turns, and the browser reads back instead. The recording stays on the phone, so nothing is lost.</td><td>Listed ₹30 an hour (₹45 with speaker labels). Voice ₹30 per 10,000 characters.</td></tr>
+<tr><td><b>Google Gemini</b></td><td>Speaker cards, yes/no, minutes</td><td>Retries once, then a backup model, then plain rules that still find names, wards and haan/nahi.</td><td>To be measured</td></tr>
+<tr><td><b>Twilio WhatsApp</b></td><td>Attendance check</td><td>If a send fails, the meeting carries on. A real rollout needs WhatsApp-approved message templates.</td><td>To be measured</td></tr>
+<tr><td><b>Supabase</b></td><td>Seals, replies</td><td>Meeting data lives on the phone first, so a database outage doesn't stop a meeting.</td><td>To be measured</td></tr>
+<tr><td><b>Vercel</b></td><td>Hosting</td><td>The app also runs anywhere with <b>docker compose up</b>.</td><td>To be measured</td></tr>
 </table>
-<div class="f"><span>Sources: src/lib/server/*.ts; Sarvam pricing docs.sarvam.ai/api/getting-started/pricing as cited in docs/PLAN.md (not re-checked). Per-meeting total cost: to be measured in pilot.</span><span>7</span></div>
+<div class="f"><span>Sarvam prices are from its public pricing page and can change. Everything else gets measured in the pilot.</span><span>7</span></div>
 </section>
 
 <section class="s">
-<div class="k">4 · Cost per meeting</div>
-<h2>Small, and <span class="v">mostly measured in the pilot</span></h2>
+<div class="k">4 · What it costs</div>
+<h2>Small per meeting. <span class="v">The pilot will give real numbers.</span></h2>
 <ul>
-<li>Speech to text: about <b>₹30–45 per hour</b> of meeting at Sarvam's listed rate.</li>
-<li>Read-back voice: ₹30 per 10,000 characters (a few decisions is a few rupees, to be measured).</li>
-<li>Gemini, WhatsApp messages, Supabase, Vercel: <mark>to be measured</mark>.</li>
-<li>Every service has a free no-key fallback, so a price change degrades quality, not the meeting.</li>
+<li>Listening: about <b>₹30 to ₹45 an hour</b> of meeting at Sarvam's listed rate.</li>
+<li>Read-back voice: ₹30 per 10,000 characters, so a few decisions cost a few rupees.</li>
+<li>Gemini, WhatsApp, Supabase and Vercel: <mark>we'll measure these in the pilot</mark>.</li>
+<li>Each service has a free fallback, so a price rise lowers quality. It never stops a meeting.</li>
 </ul>
-<div class="f"><span>Source: docs/PLAN.md citing Sarvam pricing page. Prices can change; confirm before relying on them.</span><span>8</span></div>
+<div class="f"><span>Prices can change. Check them before relying on them.</span><span>8</span></div>
 </section>
 
 <section class="s">
 <div class="k">4 · Launch plan</div>
-<h2>Pilot first. Prove it catches fakes.</h2>
+<h2 style="font-size:46px;margin-bottom:18px">Start with a pilot that tests one thing: does it catch fakes?</h2>
 <div class="row" style="align-items:stretch">
-<div class="c"><b>Pilot</b><span>10 gram panchayats for 6 months, against 10 similar ones on paper registers.</span></div>
-<div class="c"><b>Approach</b><span>NGOs doing social audits, self-help groups and ASHA workers (register phone numbers), honest secretaries, journalists.</span></div>
-<div class="c"><b>Measure</b><span>80%+ of Gram Sabhas locked same day. Claimed vs "haan" attendance gap under 10%. "Nahi" replies reviewed in 7 days.</span></div>
+<div class="c"><b>Pilot</b><span>10 gram panchayats for 6 months, compared with 10 similar ones still on paper registers.</span></div>
+<div class="c"><b>Approach</b><span>Work through NGOs doing social audits, self-help groups and ASHA workers (who can register phone numbers), plus secretaries who want honest records.</span></div>
+<div class="c"><b>Measure</b><span>80% or more of Gram Sabhas locked the same day. The gap between claimed and confirmed attendance under 10%. Every "nahi" reviewed within 7 days.</span></div>
 </div>
-<div class="row" style="margin-top:18px;align-items:stretch">
-<div class="c v"><b>Scale</b><span>State panchayat departments and NGOs pay. Citizen-first: any villager can record.</span></div>
-<div class="c v"><b>Next steps</b><span>Real OTP login · audio to Supabase storage · register photo count · IVR calls for basic phones · Bhashini languages · NGO dashboard</span></div>
+<div class="row" style="margin-top:12px;align-items:stretch;font-size:0">
+<div class="c v"><b>Scale</b><span>State panchayat departments and NGOs pay. Any villager can record.</span></div>
+<div class="c v"><b>Next steps</b><span>Real OTP login, saved audio, head count from a register photo, calls for basic phones, Bhashini, an NGO dashboard.</span></div>
 </div>
-<div class="f"><span>Pilot targets are goals from docs/PLAN.md (Activity 3), not results. Next steps from docs/BUILD_PLAN.md section 7.</span><span>9</span></div>
+<div class="f"><span>These are our targets for the pilot, not results.</span><span>9</span></div>
 </section>
 
 <section class="s">
-<div class="k">Try it · Close</div>
-<h1 style="font-size:70px">We can't stop a sarpanch from faking a meeting.</h1>
-<p class="big" style="margin-top:22px"><span class="v">We make sure the people he faked find out the same day.</span></p>
+<div class="k">Try it</div>
+<h1 style="font-size:70px">We can't stop someone faking a meeting.</h1>
+<p class="big" style="margin-top:22px"><span class="v">We make sure the people it was faked about find out the same day.</span></p>
 <p style="margin-top:44px;font-size:32px">Live demo: <a>https://gram-awaaz.vercel.app</a></p>
 <p style="font-size:32px">Code: <a>https://github.com/FarhanImtiaz/Gram-Awaaz</a></p>
-<p style="margin-top:14px;font-size:24px;color:var(--mut)">Runs with <b>docker compose up</b> and no keys (demo mode).</p>
+<p style="margin-top:14px;font-size:24px;color:var(--mut)">Runs with <b>docker compose up</b> and no keys, in demo mode.</p>
 <div class="f"><span>Gram Awaaz · Scaler x Wispr Flow, India Runs on Voice</span><span>10</span></div>
 </section>
 </body></html>
