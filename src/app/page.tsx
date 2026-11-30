@@ -31,6 +31,7 @@ export default function Home() {
   async function openDemo() {
     const phones = (process.env.NEXT_PUBLIC_DEMO_PHONES ?? "").split(",").map((p) => p.trim()).filter(Boolean);
     const m = demoMeeting(phones.length ? phones : undefined);
+    m.meetingLanguage = lang; // the demo opens in the language the operator chose
     await saveMeeting(m);
     router.push(`/meeting/${m.id}/live`);
   }

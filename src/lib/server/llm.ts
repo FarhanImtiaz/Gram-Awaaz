@@ -95,10 +95,10 @@ function ruleCard(transcript: string): Card {
   const name = transcript.match(/(?:main|mai|naan|i am|मैं|मी)\s+([A-Z][a-z]+(?:\s+[A-Z][a-z]+)?)/i)?.[1] ?? null;
   const ward = transcript.match(/ward\s*(\d+)/i)?.[1] ?? null;
   const objection = /virodh|विरोध|nahi chahiye|object/i.test(transcript);
-  const proposal = objection ? null : transcript.match(/^\s*(?:prastav|प्रस्ताव)\s*[:\-]?\s*(.+?)[.।]?$/i)?.[1] ?? null;
+  const proposal = objection ? null : transcript.match(/(?:^|[.।!?]\s*)(?:prastav|प्रस्ताव)\s*[:\-]\s*(.+?)[.।]?\s*$/i)?.[1] ?? null;
   const anonymous = /naam mat|नाम मत|don't write my name/i.test(transcript);
   return {
-    speaker_name: proposal ? "Chair" : anonymous ? null : name,
+    speaker_name: anonymous ? null : name ?? (proposal ? "Chair" : null),
     ward,
     is_objection: objection,
     anonymous,

@@ -7,7 +7,7 @@ Read `docs/PLAN.md` (the idea, data model, screens, prompts) and `docs/BUILD_PLA
 ## Commands
 
 - `npm run dev` — dev server (demo mode with no keys)
-- `npx tsc --noEmit`, `npm run lint` and `npm test` — must all pass before you finish
+- `npx tsc --noEmit`, `npm run lint`, `npm test`, and (after `npm run build`) `npm run test:api` and `npm run test:e2e` — must all pass before you finish
 - `docker compose up --build` — must start with no `.env` (hackathon judges run it this way)
 - `npm run build` — production build
 
