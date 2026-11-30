@@ -30,7 +30,7 @@ Add real services by copying `.env.example` to `.env.local`. Full setup, deploy 
 ```bash
 npm test            # 26 unit tests: seal, red flags, voice commands in 11 languages, translations, spoken prompts
 npm run build
-npm run test:api    # 52 tests: every API route with good and bad input, demo mode
+npm run test:api    # 52 test cases (30 test blocks, some run once per input): every API route, good and bad input, demo mode
 npm run test:e2e    # 29 tests: drives the real app in Chrome with a fake microphone, every screen and button
 npm run test:all    # all three (needs Google Chrome; set CHROME_PATH if it is not at /usr/bin/google-chrome)
 ```

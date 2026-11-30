@@ -17,7 +17,7 @@ export function StatusBanner() {
   if (!mocks?.length) return <div className="mt-2 h-8" aria-hidden />; // keep the row so the page never jumps
   return (
     <p className="mt-2 rounded-xl bg-mark px-3 py-1.5 text-sm font-semibold text-ink">
-      {t(lang, "demoBanner")} · {mocks.join(", ")}
+      {t(lang, "demoBanner")}{lang.startsWith("en") ? ` · ${mocks.join(", ")}` : ""}
     </p>
   );
 }

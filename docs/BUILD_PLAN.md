@@ -4,7 +4,7 @@ Status as of 30 Nov 2026. Build due 30 Nov 11:59 pm (Round 2), finale 13 Dec.
 
 **Round 2 submission (from the dashboard):** public GitHub repo that starts with `docker compose up` and no keys · YouTube demo ≤ 3 min · pitch deck PDF (text, not pictures: problem and solution, users, dependencies, launch plan) · live link optional. It is a working prototype, not a full product. Submit once.
 
-**Tested (30 Nov):** `npm test` (22 core tests), live Sarvam + Gemini (`gemini-3.5-flash-lite`, about 1 s) for cards, yes/no and minutes, and the full browser flow: login → demo meeting → read-back (haan/nahi) → lock → attendance check → villager reply → seal verify, including tamper detection. Docker starts with no `.env`. Not tested: the microphone and real voices on a phone.
+**Tested (30 Nov):** `npm test` (26 core tests), live Sarvam + Gemini (`gemini-3.5-flash-lite`, about 1 s) for cards, yes/no and minutes, and the full browser flow: login → demo meeting → read-back (haan/nahi) → lock → attendance check → villager reply → seal verify, including tamper detection. Docker starts with no `.env`. Not tested: the microphone and real voices on a phone.
 
 **Where things stood on 27 Nov:** milestones M0–M9 are built. The whole flow runs end to end in **demo mode** (no API keys), tested in a headless phone-size browser: login → demo meeting → recording → read-back vote → lock → attendance check → villager reply → seal check, with no browser errors. What's left is plugging in real keys, testing on a real Android phone with real voices, and rehearsing.
 

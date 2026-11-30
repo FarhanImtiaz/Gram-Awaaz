@@ -34,7 +34,7 @@ export default function HelpPage() {
       <section id="voters" className="card">
         <h2 className="mb-2 text-xl font-bold">{t(lang, "voters")}</h2>
         <p>When creating a meeting, paste one voter per line:</p>
-        <pre className="mt-2 overflow-x-auto rounded-xl bg-ground p-3 text-sm">Sunita Patil, 3, 9876543210, mr-IN{"\n"}Murugan, 2, 9876543211, ta-IN</pre>
+        <pre className="mt-2 whitespace-pre-wrap break-words rounded-xl bg-ground p-3 text-sm">Sunita Patil, 3, 9876543210, mr-IN{"\n"}Murugan, 2, 9876543211, ta-IN</pre>
         <p className="mt-2 text-muted">Name, ward, mobile, language. Every voter gets the notice and the summary in their own language.</p>
       </section>
     </Screen>

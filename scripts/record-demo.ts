@@ -278,7 +278,7 @@ async function main() {
   segs.forEach((g, k) => {
     filter += `[0:v]trim=start=${g.a.toFixed(3)}:end=${g.b.toFixed(3)},setpts=(PTS-STARTPTS)/${g.f.toFixed(3)}[v${k}];`;
     const len = (g.b - g.a) / g.f;
-    if (g.f > 1.05) badges.push(`drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='FAST FORWARD ${g.f.toFixed(0)}x':x=w-tw-60:y=h-110:fontsize=40:fontcolor=white:box=1:boxcolor=black@0.65:boxborderw=16:enable='between(t,${t0.toFixed(2)},${(t0 + len).toFixed(2)})'`);
+    if (g.f >= 1.8) badges.push(`drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='FAST FORWARD ${Math.round(g.f)}x':x=w-tw-60:y=h-110:fontsize=40:fontcolor=white:box=1:boxcolor=black@0.65:boxborderw=16:enable='between(t,${t0.toFixed(2)},${(t0 + len).toFixed(2)})'`);
     t0 += len;
   });
   filter += segs.map((_, k) => `[v${k}]`).join("") + `concat=n=${segs.length}:v=1:a=0[vcat];`;
