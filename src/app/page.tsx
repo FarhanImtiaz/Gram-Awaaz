@@ -12,9 +12,9 @@ import { t } from "@/lib/i18n";
 import { useSettings } from "@/lib/settings";
 import type { Meeting } from "@/lib/types";
 
-const STATUS: Record<Meeting["status"], string> = {
-  scheduled: "Scheduled", recording: "Recording", readback: "Read back", locked: "Locked",
-};
+const STATUS = {
+  scheduled: "scheduled", recording: "recording", readback: "readbackStatus", locked: "locked",
+} as const satisfies Record<Meeting["status"], string>;
 
 export default function Home() {
   const router = useRouter();
@@ -55,11 +55,11 @@ export default function Home() {
               className="flex items-center justify-between rounded-[18px] bg-white px-4 py-3.5"
             >
               <span className="flex flex-col">
-                <span className="text-[19px] font-bold">{m.village || "Gram Sabha"}{m.isDemo ? " · demo" : ""}</span>
+                <span className="text-[19px] font-bold">{m.village || t(lang, "gramSabha")}{m.isDemo ? ` · ${t(lang, "demoBanner")}` : ""}</span>
                 <span className="text-muted">{m.date} · {m.venue}</span>
               </span>
               <span className={`rounded-full px-3 py-1 text-sm font-bold ${m.status === "locked" ? "bg-ink text-white" : "bg-voice-tint text-voice-dark"}`}>
-                {m.seal?.shortCode ?? STATUS[m.status]}
+                {m.seal?.shortCode ?? t(lang, STATUS[m.status])}
               </span>
             </Link>
           </li>

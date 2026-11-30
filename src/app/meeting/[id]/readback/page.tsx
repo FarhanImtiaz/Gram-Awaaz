@@ -69,8 +69,8 @@ export default function ReadbackPage() {
   if (decisions.length === 0) {
     return (
       <Screen className="items-center justify-center gap-4 text-center">
-        <p className="text-2xl font-bold">No decisions yet.</p>
-        <p className="text-muted">The chair says &ldquo;Prastav: …&rdquo; to add one.</p>
+        <p className="text-2xl font-bold">{t(meeting.meetingLanguage, "noDecisions")}</p>
+        <p className="text-muted">{t(meeting.meetingLanguage, "addHint")}</p>
         <Link className="btn-line" href={`/meeting/${id}/live`}>{t(meeting.meetingLanguage, "backToMeeting")}</Link>
       </Screen>
     );
@@ -131,7 +131,7 @@ export default function ReadbackPage() {
             <Speaker size={26} color="#fff" /> {d.result === "unclear" ? t(lang, "unclearAsk") : t(lang, "readAloud")}
           </button>
           {index < decisions.length - 1 && (
-            <button className="mt-2.5 text-lg font-semibold text-muted underline" onClick={() => setIndex(index + 1)}>Skip →</button>
+            <button className="mt-2.5 text-lg font-semibold text-muted underline" onClick={() => setIndex(index + 1)}>{t(lang, "skip")} →</button>
           )}
         </>
       )}

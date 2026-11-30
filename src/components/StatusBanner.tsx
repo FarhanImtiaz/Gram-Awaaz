@@ -2,9 +2,12 @@
 
 import { useEffect, useState } from "react";
 import { status } from "@/lib/client";
+import { t } from "@/lib/i18n";
+import { useSettings } from "@/lib/settings";
 
 /** Small strip showing which services are running as demo mocks. */
 export function StatusBanner() {
+  const [{ uiLang: lang }] = useSettings();
   const [mocks, setMocks] = useState<string[] | null>(null);
   useEffect(() => {
     status()
@@ -14,7 +17,7 @@ export function StatusBanner() {
   if (!mocks?.length) return <div className="mt-2 h-8" aria-hidden />; // keep the row so the page never jumps
   return (
     <p className="mt-2 rounded-xl bg-mark px-3 py-1.5 text-sm font-semibold text-ink">
-      Demo mode: {mocks.join(", ")} not connected (see .env.local)
+      {t(lang, "demoBanner")} · {mocks.join(", ")}
     </p>
   );
 }

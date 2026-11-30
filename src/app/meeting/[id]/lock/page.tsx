@@ -98,19 +98,19 @@ export default function LockPage() {
       </div>
 
       <div className="card flex flex-col gap-1">
-        <span className="text-xl font-bold">{meeting.turns.filter((x) => x.endedAt).length} speakers · {meeting.decisions.length} decisions</span>
-        <span className="text-muted">{meeting.photos.length} / 3 photos · {meeting.gaps.length} recording gaps</span>
-        {pending > 0 && <span className="font-semibold text-no">{pending} decisions not voted yet</span>}
+        <span className="text-xl font-bold">{meeting.turns.filter((x) => x.endedAt).length} {t(lang, "speakers")} · {meeting.decisions.length} {t(lang, "decisions")}</span>
+        <span className="text-muted">{meeting.photos.length} / 3 {t(lang, "photos")} · {meeting.gaps.length} {t(lang, "gaps")}</span>
+        {pending > 0 && <span className="font-semibold text-no">{t(lang, "decisions")}: {pending} · {t(lang, "notVoted")}</span>}
       </div>
 
-      <PhotoButton label="end" done={hasEndPhoto} text="Photo 3 · end" onPhoto={(p) => update((x) => ({ ...x, photos: [...x.photos, p] }))} />
+      <PhotoButton label="end" done={hasEndPhoto} text={t(lang, "photoEnd")} onPhoto={(p) => update((x) => ({ ...x, photos: [...x.photos, p] }))} />
 
       {!meeting.attendanceListed.length && (
         <fieldset className="card flex flex-col gap-2">
-          <legend className="sr-only">Who gets the attendance check</legend>
+          <legend className="sr-only">{t(lang, "wereYouThere")}</legend>
           <span className="text-lg font-bold">&ldquo;{t(lang, "wereYouThere")}&rdquo; →</span>
-          <label className="flex items-center gap-3 text-lg"><input type="radio" className="h-6 w-6" checked={who === "all"} onChange={() => setWho("all")} /> Everyone in the register ({meeting.voters.length})</label>
-          <label className="flex items-center gap-3 text-lg"><input type="radio" className="h-6 w-6" checked={who === "speakers"} onChange={() => setWho("speakers")} /> Only people who spoke</label>
+          <label className="flex items-center gap-3 text-lg"><input type="radio" className="h-6 w-6" checked={who === "all"} onChange={() => setWho("all")} /> {t(lang, "everyone")} ({meeting.voters.length})</label>
+          <label className="flex items-center gap-3 text-lg"><input type="radio" className="h-6 w-6" checked={who === "speakers"} onChange={() => setWho("speakers")} /> {t(lang, "onlySpeakers")}</label>
         </fieldset>
       )}
 

@@ -29,7 +29,9 @@ type Key =
   | "gramSabha" | "answerByVoice" | "thanks"
   | "tagline" | "name" | "panchayat" | "date" | "venue" | "agenda" | "meetingLanguage"
   | "sendNotice" | "saveNoNotice" | "useLocation" | "locationSaved" | "sealCode" | "verifyBtn"
-  | "same" | "changed" | "openMeeting" | "minutes" | "backToMeeting" | "voiceCommands" | "copyMinutes";
+  | "same" | "changed" | "openMeeting" | "minutes" | "backToMeeting" | "voiceCommands" | "copyMinutes"
+  | "scheduled" | "recording" | "readbackStatus" | "demoBanner"
+  | "speakers" | "photos" | "gaps" | "notVoted" | "photoStart" | "photoMiddle" | "photoEnd" | "resume" | "skip" | "anonymous" | "objection" | "proposal" | "noDecisions" | "notLockedYet" | "everyone" | "onlySpeakers" | "offlineSaved" | "cardRetry" | "addHint";
 
 const hi: Record<Key, string> = {
   next: "अगला वक्ता", repeat: "दोबारा", decisions: "फ़ैसले",
@@ -51,6 +53,9 @@ const hi: Record<Key, string> = {
   sealCode: "सील कोड", verifyBtn: "जाँचें", same: "सही है", changed: "बदला गया", openMeeting: "सभा खोलें",
   minutes: "कार्यवृत्त", backToMeeting: "सभा पर लौटें", voiceCommands: "बोलकर आदेश",
   copyMinutes: "कार्यवृत्त की प्रति (कोई शब्द बदलकर देखें)",
+  scheduled: "तय", recording: "रिकॉर्डिंग", readbackStatus: "फ़ैसले सुनाना", demoBanner: "डेमो मोड",
+  speakers: "वक्ता", photos: "फ़ोटो", gaps: "रिकॉर्डिंग में अंतराल", notVoted: "पर वोट बाकी", photoStart: "फ़ोटो 1 · शुरू", photoMiddle: "फ़ोटो 2 · बीच", photoEnd: "फ़ोटो 3 · अंत", resume: "जारी रखें", skip: "छोड़ें", anonymous: "अनाम", objection: "आपत्ति", proposal: "प्रस्ताव", noDecisions: "अभी कोई फ़ैसला नहीं।", notLockedYet: "सभा अभी बंद नहीं हुई।", everyone: "सूची में सभी", onlySpeakers: "सिर्फ़ बोलने वाले", offlineSaved: "ऑफ़लाइन: आवाज़ सहेजी, लिखित बाद में", cardRetry: "कार्ड तैयार नहीं, ऑनलाइन होने पर फिर कोशिश होगी",
+  addHint: 'अध्यक्ष "प्रस्ताव: …" बोलें तो फ़ैसला जुड़ेगा',
 };
 
 const mr: Partial<Record<Key, string>> = {
@@ -90,6 +95,9 @@ const en: Partial<Record<Key, string>> = {
   sealCode: "Seal code", verifyBtn: "Check", same: "Same", changed: "Changed", openMeeting: "Open meeting",
   minutes: "Minutes", backToMeeting: "Back to the meeting", voiceCommands: "Voice commands",
   copyMinutes: "Copy of the minutes (try changing a word)",
+  scheduled: "Scheduled", recording: "Recording", readbackStatus: "Read back", demoBanner: "Demo mode",
+  speakers: "speakers", photos: "photos", gaps: "recording gaps", notVoted: "not voted yet", photoStart: "Photo 1 · start", photoMiddle: "Photo 2 · middle", photoEnd: "Photo 3 · end", resume: "Resume", skip: "Skip", anonymous: "Anonymous", objection: "Objection", proposal: "Proposal", noDecisions: "No decisions yet.", notLockedYet: "Not locked yet.", everyone: "Everyone on the list", onlySpeakers: "Only those who spoke", offlineSaved: "Offline: audio saved, transcript later.", cardRetry: "Card not ready. It will retry when online.",
+  addHint: 'The chair says "Prastav: …" to add one.',
 };
 
 const TABLES: Partial<Record<LangCode, Partial<Record<Key, string>>>> = {

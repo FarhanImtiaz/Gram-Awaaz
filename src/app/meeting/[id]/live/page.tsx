@@ -75,7 +75,7 @@ export default function LivePage() {
         speak(tpl.askName, m.meetingLanguage, needsTranslation ? "hi-IN" : undefined);
       }
     } catch {
-      setWarning("Card not ready. It will retry when online.");
+      setWarning(t(lang, "cardRetry"));
     }
   }
 
@@ -111,7 +111,7 @@ export default function LivePage() {
       intent = r.intent !== "none" && split.intent === "none" ? r.intent : split.intent;
       if (r.intent !== "none" && split.intent === "none") text = "";
     } catch {
-      setWarning("Offline: audio saved, transcript later.");
+      setWarning(t(lang, "offlineSaved"));
     }
     if (text || key) {
       await update((x) => {
@@ -213,7 +213,7 @@ export default function LivePage() {
         </div>
       </div>
       <h1 className="mt-5 text-center text-[34px] font-bold leading-tight">
-        {current?.speakerName ?? (current?.anonymous ? "Anonymous" : rec.recording ? t(lang, "listening") + "…" : meeting.village)}
+        {current?.speakerName ?? (current?.anonymous ? t(lang, "anonymous") : rec.recording ? t(lang, "listening") + "…" : meeting.village)}
       </h1>
       {current && (
         <p className="mt-1 text-xl text-muted">
@@ -233,15 +233,15 @@ export default function LivePage() {
 
       {done.length > 0 && (
         <button className="mb-3 text-lg font-semibold text-muted underline" onClick={() => setShowList((s) => !s)}>
-          {done.length} speakers · {meeting.decisions.length} decisions {busy > 0 ? "· …" : ""}
+          {done.length} {t(lang, "speakers")} · {meeting.decisions.length} {t(lang, "decisions")} {busy > 0 ? "· …" : ""}
         </button>
       )}
       {showList && (
         <ul className="mb-4 flex w-full flex-col gap-2">
           {done.map((tn) => (
             <li key={tn.id} className={`rounded-2xl px-4 py-2.5 ${tn.isCrosstalk ? "bg-no text-white" : "bg-white"}`}>
-              <b>{tn.order}. {tn.isCrosstalk ? t(lang, "manyVoices") : tn.anonymous ? "Anonymous" : tn.speakerName ?? "?"}</b>
-              {tn.isObjection && " · objection"}{tn.isProposal && " · prastav"}
+              <b>{tn.order}. {tn.isCrosstalk ? t(lang, "manyVoices") : tn.anonymous ? t(lang, "anonymous") : tn.speakerName ?? "?"}</b>
+              {tn.isObjection && ` · ${t(lang, "objection")}`}{tn.isProposal && ` · ${t(lang, "proposal")}`}
               <br /><span className={tn.isCrosstalk ? "" : "text-muted"}>{tn.translation ?? tn.transcript}</span>
             </li>
           ))}
@@ -251,9 +251,9 @@ export default function LivePage() {
       {!rec.recording ? (
         <div className="flex w-full flex-col gap-2.5">
           {!meeting.photos.some((p) => p.label === "start") && (
-            <PhotoButton label="start" done={false} text="Photo 1 · start" onPhoto={(p) => update((x) => ({ ...x, photos: [...x.photos, p] }))} />
+            <PhotoButton label="start" done={false} text={t(lang, "photoStart")} onPhoto={(p) => update((x) => ({ ...x, photos: [...x.photos, p] }))} />
           )}
-          <button className="btn-main" onClick={start}><Mic size={26} color="#fff" /> {meeting.turns.length ? "Resume" : t(lang, "start")}</button>
+          <button className="btn-main" onClick={start}><Mic size={26} color="#fff" /> {meeting.turns.length ? t(lang, "resume") : t(lang, "start")}</button>
           {meeting.decisions.length > 0 && (
             <Link href={`/meeting/${id}/readback`} className="btn-voice">{t(lang, "decisions")} ({meeting.decisions.length})</Link>
           )}
@@ -273,7 +273,7 @@ export default function LivePage() {
           </div>
           {done.length >= 3 && !meeting.photos.some((p) => p.label === "middle") && (
             <div className="mt-2.5 w-full">
-              <PhotoButton label="middle" done={false} text="Photo 2 · middle" onPhoto={(p) => update((x) => ({ ...x, photos: [...x.photos, p] }))} />
+              <PhotoButton label="middle" done={false} text={t(lang, "photoMiddle")} onPhoto={(p) => update((x) => ({ ...x, photos: [...x.photos, p] }))} />
             </div>
           )}
         </>
