@@ -1,0 +1,9 @@
+{
+  "name": "Gram Awaaz",
+  "short_name": "Gram Awaaz",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#faf8f3",
+  "theme_color": "#111418",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
