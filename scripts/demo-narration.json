@@ -1,7 +1,7 @@
 [
  "Here's the thing about Gram Sabhas. In one Himachal village, 68 people turned up. The register said 183. That register gets written later, by hand, after everyone's gone home. That's where it gets faked. So we built Gram Awaaz.",
- "This is the live app in demo mode, so it runs with no keys. Speech here is scripted; with keys, Sarvam does the listening. I'll open a sample meeting from a village called Ramgaon.",
- "The secretary taps resume, and the phone listens. Each person says their name and ward, and it writes that up as a card. Sunita speaks Marathi, Murugan speaks Tamil. Say \"agla vakta\" and it moves on. If two people talk over each other, say \"dobara bolein\", and the phone asks them to go one at a time.",
+ "This is the live app, in demo mode, so it runs with no keys. Speech here is scripted; with keys, Sarvam does the listening. I'm setting up a new meeting for a village called Ramgaon, with its voter list.",
+ "Now the whole meeting, sped up. The secretary taps start, and the phone listens. Each person says their name and ward, and it writes that up as a card. Sunita speaks Marathi, Murugan speaks Tamil. Say \"agla vakta\" and it moves on. If two people talk over each other, say \"dobara bolein\", and the phone asks them to go one at a time.",
  "Now say the panchayat decides Telugu is the main language, not Hindi. You change it right here. The buttons change, and so does everything the phone says out loud. That's Telugu now.",
  "Before the meeting ends, every decision is read back in the village's language. The room just answers out loud. Say \"haan\", and that's a yes, saved with the decision. Or tap, if it's too noisy.",
  "Then you lock the meeting. The minutes get sealed with a SHA-256 hash, and this short code is the seal.",

@@ -1,0 +1,114 @@
+{
+  "title": "Ramgaon Gram Sabha: simulated test meeting",
+  "note": "SIMULATION. Every voice is synthetic (Sarvam text-to-speech). The people and the meeting are invented. Use only as a repeatable test input.",
+  "turns": [
+    {
+      "id": "t01",
+      "speaker": "Sunita Patil",
+      "ward": "3",
+      "language": "mr-IN",
+      "expect": {
+        "proposal": true,
+        "names": [
+          "Sunita",
+          "सुनीता"
+        ],
+        "wards": [
+          "3",
+          "तीन",
+          "३"
+        ]
+      },
+      "text": "मी सुनीता पाटील, वार्ड तीन. आमच्या वार्डातील पाण्याची टाकी खूप जुनी झाली आहे. प्रस्ताव: नवीन पाण्याची टाकी बांधावी."
+    },
+    {
+      "id": "t02",
+      "speaker": "Murugan",
+      "ward": "2",
+      "language": "ta-IN",
+      "expect": {
+        "proposal": true,
+        "names": [
+          "Murugan",
+          "முருகன்"
+        ],
+        "wards": [
+          "2",
+          "இரண்டு",
+          "२"
+        ]
+      },
+      "text": "நான் முருகன், வார்டு இரண்டு. எங்கள் வார்டில் சாலை மிகவும் மோசமாக உள்ளது. முன்மொழிவு: சாலையை சரிசெய்ய வேண்டும்."
+    },
+    {
+      "id": "t03",
+      "speaker": "Rekha Sharma",
+      "ward": "1",
+      "language": "hi-IN",
+      "expect": {
+        "proposal": true,
+        "names": [
+          "Rekha",
+          "रेखा"
+        ],
+        "wards": [
+          "1",
+          "एक",
+          "१"
+        ]
+      },
+      "text": "मैं रेखा शर्मा, वार्ड एक। प्रस्ताव: गाँव के स्कूल में पीने के पानी का नल लगाया जाए।"
+    },
+    {
+      "id": "t04",
+      "speaker": "(anonymous)",
+      "ward": null,
+      "language": "hi-IN",
+      "expect": {
+        "objection": true,
+        "anonymous": true
+      },
+      "text": "मैं इसका विरोध करता हूँ, मेरा नाम मत लिखिए। पहले पुरानी टंकी ठीक करो।"
+    },
+    {
+      "id": "c01",
+      "speaker": "Secretary",
+      "ward": null,
+      "language": "hi-IN",
+      "expect": {
+        "command": "next_speaker"
+      },
+      "text": "अगला वक्ता।"
+    },
+    {
+      "id": "c02",
+      "speaker": "Secretary",
+      "ward": null,
+      "language": "hi-IN",
+      "expect": {
+        "command": "repeat"
+      },
+      "text": "दोबारा बोलिए।"
+    },
+    {
+      "id": "v01",
+      "speaker": "Room",
+      "ward": null,
+      "language": "hi-IN",
+      "expect": {
+        "vote": "yes"
+      },
+      "text": "हाँ, हाँ, सही है।"
+    },
+    {
+      "id": "v02",
+      "speaker": "Room",
+      "ward": null,
+      "language": "hi-IN",
+      "expect": {
+        "vote": "no"
+      },
+      "text": "नहीं, नहीं, यह ठीक नहीं है।"
+    }
+  ]
+}

@@ -134,6 +134,7 @@ async function main() {
     await page.waitForTimeout(pause);
   };
   const starts: number[] = [];
+  const actionEnds: number[] = [];
   const total = lines.length;
   async function scene(i: number, tag: string, head: string, fn: () => Promise<void>) {
     starts.push((Date.now() - recStart) / 1000 - trim);
@@ -142,6 +143,7 @@ async function main() {
     await call("setScene", `${i + 1} / ${total} · ${tag}`, head, chunks, seconds(i) * 1000);
     const t = Date.now();
     await fn();
+    actionEnds.push((Date.now() - recStart) / 1000 - trim);
     const remain = seconds(i) * 1000 + 900 - (Date.now() - t);
     if (remain > 0) await page.waitForTimeout(remain);
   }
@@ -149,18 +151,27 @@ async function main() {
   // 1. The problem
   await scene(0, "THE PROBLEM", "68 people came. The register said 183.", async () => { await page.waitForTimeout(500); });
 
-  // 2. Open the demo meeting
+  // 2. Set up a new meeting for Ramgaon with its voter list
   await call("hideProblem");
-  await scene(1, "ONE PHONE", "One phone. One speaker at a time.", async () => {
-    await tap(op.getByRole("button", { name: /Open demo meeting/ }), 1200);
+  const names = ["Ramesh Yadav", "Geeta Devi", "Mohan Lal", "Kavita Rao", "Bhola Prasad", "Lakshmi Bai", "Suresh Kumar", "Anita Devi", "Raju Meena", "Savitri Bai", "Dinesh Patel", "Pushpa Devi", "Harish Chand", "Meera Kumari", "Ashok Singh", "Rukmini Bai", "Vijay Thakur", "Shanti Devi", "Kishan Lal", "Rekha Sharma", "Prakash Joshi", "Sunita Verma", "Mahesh Gupta", "Radha Rani", "Bablu Ram", "Champa Devi"];
+  const voters = ["Sunita Patil, 3, 9876543210, mr-IN", "Murugan, 2, 9876543211, ta-IN", ...names.map((n, i) => `${n}, ${(i % 6) + 1}, 98765${String(43220 + i)}, hi-IN`)].join("\n");
+  await scene(1, "NEW MEETING", "Set up the meeting. Add the voter list.", async () => {
+    await tap(op.getByRole("link", { name: /New meeting/ }), 1200);
+    await op.locator("#village").fill("Ramgaon");
+    await op.locator("#agenda").fill("Water tank, road repair").catch(() => {});
+    await op.locator("#voters").fill(voters);
+    await page.waitForTimeout(1200);
+    await tap(op.getByRole("button", { name: /Use my location/ }), 800);
+    await op.getByText(/Location saved/).waitFor({ timeout: 10000 });
+    await tap(op.getByRole("button", { name: /Save without notice/ }), 1500);
+    await op.getByRole("button", { name: /Start meeting/ }).waitFor({ timeout: 15000 });
   });
 
-  // 3. Record speakers, voice commands
-  await scene(2, "RECORD", "Name, ward, language: written down for you", async () => {
-    await tap(op.getByRole("button", { name: /Resume|Start meeting/ }), 2200);
-    await tap(op.getByRole("button", { name: /Next speaker/ }), 3000); // Sunita (Marathi)
-    await tap(op.getByRole("button", { name: /Next speaker/ }), 3000); // Murugan (Tamil)
-    await tap(op.getByRole("button", { name: /^Repeat/ }), 2500); // "Dobara bolein": many voices
+  // 3. The whole meeting: start, five speakers, many voices (sped up in the edit)
+  await scene(2, "THE MEETING", "A whole Gram Sabha, in a few seconds", async () => {
+    await tap(op.getByRole("button", { name: /Start meeting/ }), 2500);
+    for (let n = 0; n < 5; n++) await tap(op.getByRole("button", { name: /Next speaker/ }), 3200);
+    await tap(op.getByRole("button", { name: /^Repeat/ }), 3000); // "Dobara bolein": many voices
   });
 
   // 4. Switch the meeting language
@@ -174,8 +185,6 @@ async function main() {
     await select.selectOption("en-IN");
     await page.waitForTimeout(1200);
   });
-  // use up one scripted proposal so the read-back below has exactly the two real decisions
-  await page.request.post("/api/stt", { multipart: { file: { name: "x.webm", mimeType: "audio/webm", buffer: PNG_AUDIO }, language: "unknown" } });
 
   // 5. Read-back and spoken vote
   await scene(4, "READ BACK", "Every decision is read back and voted aloud", async () => {
@@ -245,20 +254,47 @@ async function main() {
     console.log("scene starts (s):", starts.map((x) => x.toFixed(1)).join(" "));
     return;
   }
+  // Assemble: trim the lead-in, speed up scenes whose footage is much longer than
+  // their voice-over (shown with a "FAST FORWARD" badge), lay each clip at its scene start.
+  const rawDur = Number(execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", videoPath]).toString()) - trim;
+  const segs: { a: number; b: number; f: number }[] = [];
+  const newStarts: number[] = [];
+  let outT = 0;
+  for (let i = 0; i < total; i++) {
+    const sStart = starts[i];
+    const aEnd = Math.min(actionEnds[i], i + 1 < total ? starts[i + 1] : rawDur);
+    const sEnd = i + 1 < total ? starts[i + 1] : rawDur;
+    const need = seconds(i) + 0.9;
+    const f = i > 0 && aEnd - sStart > need * 1.3 ? Math.min(4, (aEnd - sStart) / need) : 1;
+    newStarts.push(outT);
+    segs.push({ a: sStart, b: aEnd, f });
+    outT += (aEnd - sStart) / f;
+    if (sEnd > aEnd + 0.05) { segs.push({ a: aEnd, b: sEnd, f: 1 }); outT += sEnd - aEnd; }
+  }
   const inputs: string[] = ["-ss", trim.toFixed(2), "-i", videoPath];
   let filter = "";
+  let t0 = 0;
+  const badges: string[] = [];
+  segs.forEach((g, k) => {
+    filter += `[0:v]trim=start=${g.a.toFixed(3)}:end=${g.b.toFixed(3)},setpts=(PTS-STARTPTS)/${g.f.toFixed(3)}[v${k}];`;
+    const len = (g.b - g.a) / g.f;
+    if (g.f > 1.05) badges.push(`drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='FAST FORWARD ${g.f.toFixed(0)}x':x=w-tw-60:y=h-110:fontsize=40:fontcolor=white:box=1:boxcolor=black@0.65:boxborderw=16:enable='between(t,${t0.toFixed(2)},${(t0 + len).toFixed(2)})'`);
+    t0 += len;
+  });
+  filter += segs.map((_, k) => `[v${k}]`).join("") + `concat=n=${segs.length}:v=1:a=0[vcat];`;
+  filter += badges.length ? `[vcat]${badges.join(",")}[vout];` : `[vcat]null[vout];`;
   const mix: string[] = [];
   for (let i = 0; i < total; i++) {
     inputs.push("-i", join(AUDIO, `s${i + 1}.wav`));
-    const ms = Math.max(0, Math.round((starts[i] + 0.3) * 1000));
+    const ms = Math.max(0, Math.round((newStarts[i] + 0.3) * 1000));
     filter += `[${i + 1}:a]adelay=${ms}|${ms}[a${i}];`;
     mix.push(`[a${i}]`);
   }
   filter += `${mix.join("")}amix=inputs=${total}:normalize=0[aout]`;
   const mp4 = join(OUT, "gram-awaaz-demo.mp4");
-  execFileSync("ffmpeg", ["-y", ...inputs, "-filter_complex", filter, "-map", "0:v", "-map", "[aout]", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", "-r", "30", "-c:a", "aac", "-b:a", "160k", "-shortest", mp4], { stdio: "ignore" });
+  execFileSync("ffmpeg", ["-y", ...inputs, "-filter_complex", filter, "-map", "[vout]", "-map", "[aout]", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", "-r", "30", "-c:a", "aac", "-b:a", "160k", "-shortest", mp4], { stdio: "ignore" });
   const dur = Number(execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", mp4]).toString());
-  writeFileSync(join(OUT, "scene-starts.json"), JSON.stringify({ trim, starts, durationSeconds: dur }, null, 2));
+  writeFileSync(join(OUT, "scene-starts.json"), JSON.stringify({ trim, starts: newStarts, durationSeconds: dur }, null, 2));
   console.log(`wrote ${mp4} (${dur.toFixed(1)} s)`);
 }
 

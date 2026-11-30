@@ -1,0 +1,227 @@
+{
+  "ranAt": "2026-11-30T17:54:12.480Z",
+  "server": {
+    "sarvam": "live",
+    "llm": "live",
+    "twilio": "mock",
+    "store": "memory"
+  },
+  "results": [
+    {
+      "id": "t01",
+      "file": "t01-mr-IN.wav",
+      "said": "मी सुनीता पाटील, वार्ड तीन. आमच्या वार्डातील पाण्याची टाकी खूप जुनी झाली आहे. प्रस्ताव: नवीन पाण्याची टाकी बांधावी.",
+      "heard": "मी सुनीता पाटील, वार्ड 3. आमच्या वार्डातील पाण्याची टाकी खूप जुनी झाली आहे. प्रस्ताव: नवीन पाण्याची टाकी बांधावी.",
+      "language": "mr-IN",
+      "intent": "none",
+      "checks": [
+        {
+          "name": "language detected",
+          "pass": true
+        },
+        {
+          "name": "name = Sunita",
+          "pass": true
+        },
+        {
+          "name": "ward = 3",
+          "pass": true
+        },
+        {
+          "name": "proposal found",
+          "pass": true
+        }
+      ],
+      "card": {
+        "speaker_name": "सुनीता पाटील",
+        "ward": "3",
+        "is_objection": false,
+        "anonymous": false,
+        "is_proposal": true,
+        "proposal_text": "नवीन पानी की टंकी बनाई जाए",
+        "summary": "वार्ड 3 में नई पानी की टंकी चाहिए।"
+      }
+    },
+    {
+      "id": "t02",
+      "file": "t02-ta-IN.wav",
+      "said": "நான் முருகன், வார்டு இரண்டு. எங்கள் வார்டில் சாலை மிகவும் மோசமாக உள்ளது. முன்மொழிவு: சாலையை சரிசெய்ய வேண்டும்.",
+      "heard": "நான் முருகன், வார்டு 2. எங்கள் வார்டில் சாலை மிகவும் மோசமாக உள்ளது. முன்னொலிவு: சாலையை சரி செய்ய வேண்டும்.",
+      "language": "ta-IN",
+      "intent": "none",
+      "checks": [
+        {
+          "name": "language detected",
+          "pass": true
+        },
+        {
+          "name": "name = Murugan",
+          "pass": true
+        },
+        {
+          "name": "ward = 2",
+          "pass": true
+        },
+        {
+          "name": "proposal found",
+          "pass": false
+        }
+      ],
+      "card": {
+        "speaker_name": "முருகன்",
+        "ward": "2",
+        "is_objection": false,
+        "anonymous": false,
+        "is_proposal": false,
+        "proposal_text": null,
+        "summary": "सड़क ठीक की जाए"
+      }
+    },
+    {
+      "id": "t03",
+      "file": "t03-hi-IN.wav",
+      "said": "मैं रेखा शर्मा, वार्ड एक। प्रस्ताव: गाँव के स्कूल में पीने के पानी का नल लगाया जाए।",
+      "heard": "मैं रेखा शर्मा, वार्ड एक। प्रस्ताव, गांव के स्कूल में पीने के पानी का नल लगाया जाए।",
+      "language": "hi-IN",
+      "intent": "none",
+      "checks": [
+        {
+          "name": "language detected",
+          "pass": true
+        },
+        {
+          "name": "name = Rekha",
+          "pass": true
+        },
+        {
+          "name": "ward = 1",
+          "pass": true
+        },
+        {
+          "name": "proposal found",
+          "pass": true
+        }
+      ],
+      "card": {
+        "speaker_name": "रेखा शर्मा",
+        "ward": "एक",
+        "is_objection": false,
+        "anonymous": false,
+        "is_proposal": true,
+        "proposal_text": "स्कूल में पीने के पानी का नल",
+        "summary": "स्कूल में पीने का नल लगवाने का प्रस्ताव"
+      }
+    },
+    {
+      "id": "t04",
+      "file": "t04-hi-IN.wav",
+      "said": "मैं इसका विरोध करता हूँ, मेरा नाम मत लिखिए। पहले पुरानी टंकी ठीक करो।",
+      "heard": "मैं इसका विरोध करता हूँ। मेरा नाम मत लिखिए। पहले पुरानी टंकी ठीक करो।",
+      "language": "hi-IN",
+      "intent": "none",
+      "checks": [
+        {
+          "name": "language detected",
+          "pass": true
+        },
+        {
+          "name": "marked objection",
+          "pass": true
+        },
+        {
+          "name": "no name stored",
+          "pass": true
+        }
+      ],
+      "card": {
+        "speaker_name": null,
+        "ward": null,
+        "is_objection": true,
+        "anonymous": true,
+        "is_proposal": false,
+        "proposal_text": null,
+        "summary": "पुरानी टंकी ठीक करो।"
+      }
+    },
+    {
+      "id": "c01",
+      "file": "c01-hi-IN.wav",
+      "said": "अगला वक्ता।",
+      "heard": "अगला वक्ता।",
+      "language": "hi-IN",
+      "intent": "next_speaker",
+      "checks": [
+        {
+          "name": "language detected",
+          "pass": true
+        },
+        {
+          "name": "command = next_speaker",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "id": "c02",
+      "file": "c02-hi-IN.wav",
+      "said": "दोबारा बोलिए।",
+      "heard": "दोबारा बोलिए।",
+      "language": "hi-IN",
+      "intent": "repeat",
+      "checks": [
+        {
+          "name": "language detected",
+          "pass": true
+        },
+        {
+          "name": "command = repeat",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "id": "v01",
+      "file": "v01-hi-IN.wav",
+      "said": "हाँ, हाँ, सही है।",
+      "heard": "हाँ हाँ, सही है।",
+      "language": "hi-IN",
+      "intent": "none",
+      "checks": [
+        {
+          "name": "language detected",
+          "pass": true
+        },
+        {
+          "name": "vote = yes",
+          "pass": true
+        }
+      ],
+      "vote": {
+        "transcript": "हाँ हाँ, सही है।",
+        "answer": "yes"
+      }
+    },
+    {
+      "id": "v02",
+      "file": "v02-hi-IN.wav",
+      "said": "नहीं, नहीं, यह ठीक नहीं है।",
+      "heard": "नहीं, मैं ये ठीक नहीं है।",
+      "language": "hi-IN",
+      "intent": "none",
+      "checks": [
+        {
+          "name": "language detected",
+          "pass": true
+        },
+        {
+          "name": "vote = no",
+          "pass": true
+        }
+      ],
+      "vote": {
+        "transcript": "नहीं, मैं ये ठीक नहीं है।",
+        "answer": "no"
+      }
+    }
+  ]
+}
