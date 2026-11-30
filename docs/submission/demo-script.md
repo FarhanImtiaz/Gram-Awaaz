@@ -1,5 +1,7 @@
 # Gram Awaaz: demo video script (target 2:42, hard limit 3:00)
 
+> **A finished 1:43 video already exists:** `docs/submission/demo-video/gram-awaaz-demo.mp4`. It was recorded from the real app by `npm run record-demo` (see `scripts/record-demo.ts`), with Sarvam narration and captions, and it follows scenes 1 to 9 below in a shorter form. Use this script if you want to re-record by hand with your own voice. YouTube chapters for the finished video: 0:00 Problem, 0:13 Open the demo, 0:20 Record, 0:36 Any language, 0:45 Read back, 0:59 Lock and seal, 1:06 Were you there?, 1:23 Verify, 1:32 Try it.
+
 Organiser limit: at most 3 minutes. This script runs **2:42 (162 s)**, which leaves 18 s of safety for a slow tap. Do not pad it. If a take runs over 2:55, cut scene 3 first.
 
 Read the **Honesty notes** before recording. The live app and `docker compose up` both run in **demo mode** (no keys): speech-to-text, AI and WhatsApp are scripted mocks, and the yellow strip on screen says so. The script is written so that nothing in the voice-over claims more than that mode really does.
